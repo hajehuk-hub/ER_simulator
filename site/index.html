@@ -176,7 +176,26 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .warn-t{color:var(--err)}
 textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);font-size:12px;padding:10px;border:1px solid var(--line);border-radius:7px;resize:vertical}
 
-.foot{max-width:1280px;margin:8px auto 28px;padding:0 20px;color:var(--muted);font-size:12px;line-height:1.6}
+.pubwrap{max-width:1760px;margin:0 auto;padding:16px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.pubwrap main{max-width:none;margin:0;padding:0 0 40px;min-width:0;grid-column:1;grid-row:1}
+.side{grid-column:2;grid-row:1;position:sticky;top:12px;background:#1d2129;color:#fff;border-radius:12px;padding:18px 18px 16px}
+.side h1{margin:0 0 6px;font-size:18px;line-height:1.35}
+.side .sidedesc{margin:0;color:#c5cad3;font-size:12.5px;line-height:1.55}
+.sidestatus{margin-top:12px;padding-top:12px;border-top:1px solid #343b48}
+.sidestatus:empty{display:none}
+.sidestatus .desc{color:#c5cad3;font-size:12.5px;line-height:1.6;margin:0 0 8px!important}
+.sidestatus .desc:last-child{margin-bottom:0!important}
+.sidestatus b{color:#fff}
+.sidestatus .muted{color:#98a1b0}
+.sidestatus .warn-t{color:#ffa8a8}
+@media (max-width:1399px){
+  .pubwrap{grid-template-columns:1fr;padding-top:0}
+  .pubwrap main{grid-column:auto;grid-row:auto}
+  .side{grid-column:auto;grid-row:auto;position:static;border-radius:0;margin:0 -20px;padding:14px 28px}
+  .side .sidedesc{display:none}
+  .sidestatus{margin-top:8px;padding-top:8px}
+}
+.foot{max-width:1760px;margin:8px auto 28px;padding:0 20px;color:var(--muted);font-size:12px;line-height:1.6}
 .foot p{margin:0 0 6px}
 .notice{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:12.5px;line-height:1.55}
 .terms{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink)}
@@ -187,13 +206,15 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
 </style>
 </head>
 <body>
-<header>
+<div class="pubwrap">
+<aside class="side">
   <h1>이터널리턴 아이템 조합 시뮬레이터</h1>
-  <p>필수 아이템과 원하는 스탯·능력을 고르면 전설 장비 조합을 계산하고, 하위템과 필요한 크레딧까지 보여줘요.</p>
-</header>
+  <p class="sidedesc">필수 아이템과 원하는 스탯·능력을 고르면 전설 장비 조합을 계산하고, 하위템과 필요한 크레딧까지 보여줘요.</p>
+  <div id="simStatus" class="sidestatus"></div>
+</aside>
 <main>
 <div class="view" id="view-sim">
-  <section class="card" id="simStatus"></section>
+  
   <div class="simgrid">
     <section class="card" id="simSettings">
       <h2>조건</h2>
@@ -262,6 +283,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
   </div>
 </div>
 </main>
+</div>
 <footer class="foot" id="terms">
   <p>이터널 리턴 팬이 만든 비공식 도구예요. 게임 데이터는 이터널 리턴 Open API에서 가져와요. 계산 결과는 참고용이에요. · <a href="https://docs.google.com/forms/d/1at9mmXHqFekDnDBos9ZKhntG4DIPqd8hUphV7SGZZDs/viewform" target="_blank" rel="noopener noreferrer">오류 제보하기</a></p>
   <details class="terms" id="termsBox"><summary>이용 안내 및 면책 사항</summary>
