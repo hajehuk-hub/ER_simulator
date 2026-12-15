@@ -169,6 +169,14 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .combo.open{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;box-shadow:none}
 #simList #simDetail{margin:0 0 12px;padding:12px 14px;border:2px solid var(--accent);border-top:1px dashed #f3c4ae;border-radius:0 0 10px 10px;background:#fffdfb}
 .combo.mini.open+#simDetail{border-width:1px;border-top:1px dashed #f3c4ae}
+.erec{padding:6px 8px;margin:0 0 6px;border:1px solid #ece8fb;border-radius:7px;background:#fff}
+.erow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px}
+.etag{font-size:11px;padding:1px 7px;border-radius:999px;background:#7048e8;color:#fff;font-weight:700}
+.epct{margin-left:auto;font-size:11.5px;color:#5f3dc4;font-weight:700}
+.ebar{height:4px;border-radius:2px;background:#efebff;margin:5px 0 4px;overflow:hidden}
+.ebar i{display:block;height:100%;background:#9775fa;border-radius:2px}
+.estat{font-size:12px;line-height:1.5}
+.enote{font-size:11.5px;color:#5f3dc4;margin-top:2px}
 .dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap}
 .dtabs button{border:none;background:none;padding:7px 12px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px}
 .dtabs button:hover{background:none;color:var(--ink)}
@@ -1152,17 +1160,48 @@ function recipeHtml(code, byCode, depth, leaves){
   if(!kids.length || depth > 8){ leaves.set(key, (leaves.get(key) || 0) + 1); return `<li>${label}</li>`; }
   return `<li>${label}<ul>${kids.map(c => recipeHtml(c, byCode, depth + 1, leaves)).join('')}</ul></li>`;
 }
-function epicRecs(k, finalIt){
-  const { defs, ref, w, tf } = sim.ctx, level = sim.ctx.level;
-  const pool = (sim.items || []).filter(it => it.slot === SLOTS[k].key && it.grade === 'Epic' && it.completed &&
-    (k !== 0 || it.wtype === sim.wtype) && !(sim.exclMode && it.mode) && !(sim.exclOnly && it.only && k !== 0));
-  const score = it => {
-    let s = 0;
-    defs.forEach((d, i) => { if(w[i] && ref[i] > 0){ const raw = itemVal(it, d, level); s += w[i] * (tf[i] ? tf[i](raw) : raw) / ref[i]; } });
-    s += 0.5 * it.abilities.filter(a => finalIt.abilities.includes(a) || sim.req.includes(a) || sim.pref.includes(a)).length;
-    return s;
-  };
-  return pool.map(it => ({ it, s: score(it) })).sort((a, b) => b.s - a.s).slice(0, 3);
+// epic equipment used somewhere in a legend's recipe (build it now, combine it into the legend later)
+function recipeEpics(code, byCode, depth = 0, out = new Set()){
+  const e = byCode.get(String(code)); if(!e || depth > 8) return out;
+  for(const k of [e.row.makeMaterial1, e.row.makeMaterial2]){
+    if(!k || !(Number(k) > 0)) continue;
+    const c = String(k), m = byCode.get(c);
+    if(m && m.row.itemGrade === 'Epic') out.add(c);
+    recipeEpics(c, byCode, depth + 1, out);
+  }
+  return out;
+}
+// one item's score with the user's weights, on the same scale as the search
+function itemFit(it){
+  const { defs, ref, w, tf, level } = sim.ctx; let s = 0;
+  defs.forEach((d, i) => { if(w[i] && ref[i] > 0){ const raw = itemVal(it, d, level); s += w[i] * (tf[i] ? tf[i](raw) : raw) / ref[i]; } });
+  return s;
+}
+function epicRecs(k, finalIt, byCode){
+  const inRecipe = recipeEpics(finalIt.code, byCode);
+  const slotOk = it => it.slot === SLOTS[k].key && it.grade === 'Epic' && it.completed && (k !== 0 || it.wtype === finalIt.wtype);
+  const pool = (sim.items || []).filter(it => slotOk(it) && (inRecipe.has(it.code) ||
+    (!(sim.exclMode && it.mode) && !(sim.exclOnly && it.only && k !== 0))));
+  const legendFit = itemFit(finalIt);
+  const scored = pool.map(it => {
+    const fit = itemFit(it), rec = inRecipe.has(it.code);
+    const abHit = it.abilities.filter(a => sim.req.includes(a) || sim.pref.includes(a));
+    const pct = legendFit > 0 ? Math.round(fit / legendFit * 100) : (fit > 0 ? 100 : null);   // 100 or more: at least as good as the legend on the chosen stats
+    return { it, fit, rec, abHit, pct, s: fit + 0.3 * abHit.length };
+  });
+  const recs = scored.filter(x => x.rec).sort((a, b) => b.s - a.s);
+  const rest = scored.filter(x => !x.rec).sort((a, b) => b.s - a.s || a.it.name.localeCompare(b.it.name, 'ko'));
+  return [...recs.slice(0, 2), ...rest].slice(0, 3);
+}
+// the stats the user weighted first (bold), then a few others (muted)
+function epicStatHtml(it){
+  const main = [], other = [];
+  sim.defs.forEach(d => {
+    const v = itemVal(it, d, sim.level); if(!v) return;
+    const t = `${esc(d.ko)} ${fmtStat(d, v, true)}`;
+    if(sim.w[d.k] || sim.min[d.k]) main.push(`<b>${t}</b>`); else other.push(t);
+  });
+  return [main.join(' · '), other.length ? `<span class="muted">${other.slice(0, Math.max(1, 4 - main.length)).join(' · ')}</span>` : ''].filter(Boolean).join(' · ');
 }
 function itemStatLine(it){
   const out = [];
@@ -1199,16 +1238,20 @@ function renderSimDetail(){
     const leaves = new Map();
     const tree = `<div class="tree"><ul>${recipeHtml(it.code, byCode, 0, leaves)}</ul></div>`;
     leaves.forEach((n, c) => allLeaves.set(c, (allLeaves.get(c) || 0) + n));
-    const recs = epicRecs(k, it);
+    const recs = epicRecs(k, it, byCode);
     const recHtml = recs.length
-      ? recs.map(({ it: e }) => `<div style="margin:3px 0"><span class="g-Epic" style="font-weight:600">${esc(e.name)}</span> <span class="muted" style="font-size:12px">${esc(itemStatLine(e))}${e.abilities.length ? ' · ' + esc(e.abilities.join(', ')) : ''}</span></div>`).join('')
+      ? recs.map(({ it: e, rec, abHit, pct }) => `<div class="erec">
+          <div class="erow"><b class="g-Epic">${esc(e.name)}</b>${rec ? '<span class="etag">전설 재료</span>' : ''}${abHit.map(a => `<span class="badge ok">✓ ${esc(a)}</span>`).join('')}${pct != null ? `<span class="epct">${pct >= 100 ? '전설보다 높음' : `전설의 ${pct}%`}</span>` : ''}</div>
+          ${pct != null ? `<div class="ebar"><i style="width:${Math.max(3, Math.min(100, pct))}%"></i></div>` : ''}
+          <div class="estat">${epicStatHtml(e)}${e.abilities.length && !abHit.length ? ` · <span class="muted">${esc(e.abilities.join(', '))}</span>` : ''}</div>
+          ${rec ? '<div class="enote">이 전설의 재료라서 나중에 그대로 합칠 수 있어요.</div>' : ''}</div>`).join('')
       : '<span class="muted">추천할 영웅 아이템이 없어요.</span>';
     return `<div class="slot gr-${esc(it.grade)}" style="padding:10px 12px;margin-bottom:8px">
       <div class="sl">${SLOTS[k].ko}</div>
       <div class="g-${esc(it.grade)}" style="font-weight:700;font-size:14px">${esc(it.name)} <span class="muted" style="font-weight:400;font-size:12px">${esc(GRADE_KO[it.grade] || it.grade)}</span></div>
       <div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(itemStatLine(it))}${it.abilities.length ? ' · 능력: ' + esc(it.abilities.join(', ')) : ''}${prices.size ? ` · <b style="color:#a35200">${costOf(it.code, byCode, prices, costMemo).toLocaleString()} 크레딧</b>` : ''}</div>
       <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div><div class="lbl" style="font-size:12px">① 먼저 쓰기 좋은 영웅 아이템</div>${recHtml}</div>
+        <div><div class="lbl" style="font-size:12px">① 먼저 쓸 영웅 아이템 <span class="muted" style="font-weight:400">고른 스탯 기준</span></div>${recHtml}</div>
         <div><div class="lbl" style="font-size:12px">② 전설 조합 트리</div>${tree}</div>
       </div></div>`;
   });
