@@ -106,7 +106,54 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 @media (max-width:700px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .slot{background:#fafbfc;border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:12.5px;min-width:0}
 .slot .sl{font-size:11px;color:var(--muted)}
-.g-Common{color:#6b7280}.g-Uncommon{color:#2b8a3e}.g-Rare{color:#1c7ed6}.g-Epic{color:#7048e8}.g-Legend{color:#d9480f}.g-Mythic{color:#c2255c}
+.g-Common{color:#6b7280}.g-Uncommon{color:#2b8a3e}.g-Rare{color:#1c7ed6}.g-Epic{color:#7048e8}.g-Legend{color:#a87400}.g-Mythic{color:#e03131}
+.slot.gr-Epic{border-top:3px solid #9775fa}.slot.gr-Legend{border-top:3px solid #f2c200}.slot.gr-Mythic{border-top:3px solid #e03131}
+/* steps */
+.sstep{margin:0;padding:14px 0;border-top:1px solid #f0f1f3}
+.sstep.first{border-top:none;padding-top:4px}
+.stephead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
+.stepno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;flex:none}
+.stephead .opt{font-weight:400;font-size:12px;color:var(--muted)}
+.sstep input[type=text]{width:100%;margin-top:6px}
+.sstep .sub{font-size:12.5px;margin:10px 0 2px}
+.presetgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pbtn{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+.pbtn b{display:block;font-size:13.5px;color:var(--ink)}
+.pbtn span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:400}
+.pbtn:hover{border-color:#c8ccd2;background:#fff}
+.pbtn.on{border-color:var(--accent);background:var(--accent-soft)}
+.pbtn.on b{color:var(--accent)}
+.stylesum{margin:8px 0 0;font-size:12.5px;line-height:1.6;padding:8px 10px;background:#f7f8fa;border-radius:8px}
+.statbox{margin-top:8px}
+.statbox summary{font-size:12.5px;color:#2848a8}
+/* results */
+.combo.top{padding:14px 16px;border-width:2px}
+.toptag{display:inline-block;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.cost-big{font-size:15px;font-weight:700;color:var(--ink)}
+.combo.top .slot{padding:8px 10px}
+.combo.top .slot .nm{font-size:13.5px}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.badge{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1f3f5;color:#495057}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.no{background:var(--err-soft);color:var(--err)}
+.combo .more{font-size:12px;color:#2848a8;margin-top:8px}
+.combo.mini{padding:9px 12px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px}
+.combo.mini .rank{font-weight:700;font-size:13px}
+.combo.mini .diff{font-size:12.5px;line-height:1.65}
+.combo.mini .diff .sl{color:var(--muted);font-size:11.5px;margin-right:2px}
+.combo.mini .diff .from{color:var(--muted);text-decoration:line-through}
+.combo.mini .delta{font-size:11.5px;margin-top:1px}
+.combo.mini .meta{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.combo.mini .meta .more{margin-top:2px}
+.up{color:var(--ok)}.down{color:var(--err)}
+.combo.open{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0;box-shadow:none}
+#simList #simDetail{margin:0 0 12px;padding:12px 14px;border:2px solid var(--accent);border-top:1px dashed #f3c4ae;border-radius:0 0 10px 10px;background:#fffdfb}
+.combo.mini.open+#simDetail{border-width:1px;border-top:1px dashed #f3c4ae}
+.dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:10px;flex-wrap:wrap}
+.dtabs button{border:none;background:none;padding:7px 12px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;border-radius:0;margin-bottom:-1px}
+.dtabs button:hover{background:none;color:var(--ink)}
+.dtabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+@media (max-width:700px){.combo.mini{grid-template-columns:34px minmax(0,1fr)}.combo.mini .meta{grid-column:2;text-align:left}}
 .tree{font-size:13px}
 .tree ul{list-style:none;padding-left:16px;margin:2px 0;border-left:1px dashed #d0d4da}
 .tree>ul{border-left:none;padding-left:0}
@@ -140,39 +187,44 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
   <div class="simgrid">
     <section class="card" id="simSettings">
       <h2>조건</h2>
-      <div class="fld">
-        <label class="lbl" for="simWtype">무기 종류</label>
+      <div class="sstep first">
+        <label class="stephead" for="simWtype"><span class="stepno">1</span>무기 종류</label>
         <select id="simWtype" style="width:100%"></select>
       </div>
-      <div class="fld">
-        <span class="lbl">필수 아이템 <span class="muted" style="font-weight:400">(최대 4개, 부위가 달라야 해요)</span></span>
+      <div class="sstep">
+        <div class="stephead"><span class="stepno">2</span>필수 아이템 <span class="opt">선택 · 최대 4개, 부위가 달라야 해요</span></div>
         <div id="simFixedChips"></div>
         <input id="simFixedInput" type="text" autocomplete="off" placeholder="아이템 이름 (예: 주작자문, ㅈㅈㅈㅁ)">
       </div>
-      <div class="fld">
-        <span class="lbl">등급</span>
-        <label class="row" style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" id="simGLegend"> 전설</label>
-        <label class="row" style="display:inline-flex;gap:4px"><input type="checkbox" id="simGMythic"> 초월</label>
+      <div class="sstep">
+        <div class="stephead"><span class="stepno">3</span>플레이 스타일</div>
+        <div id="simPresets" class="presetgrid"></div>
+        <div id="simStyleSummary" class="stylesum"></div>
+        <details class="statbox" id="simStatBox">
+          <summary>스탯 직접 조정</summary>
+          <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요.</p>
+          <div id="simStats"></div>
+          <div class="row" style="justify-content:space-between">
+            <button type="button" id="simMoreStats" class="linkbtn">스탯 더 보기</button>
+            <button type="button" class="linkbtn" data-preset="">스탯 초기화</button>
+          </div>
+        </details>
       </div>
-      <div class="fld">
-        <div class="row" style="justify-content:space-between"><span class="lbl" style="margin:0">원하는 스탯</span><div class="row" id="simPresets" style="gap:4px"></div></div>
-        <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요.</p>
-        <div id="simStats"></div>
-        <button type="button" id="simMoreStats" class="linkbtn">스탯 더 보기</button>
-      </div>
-      <div class="fld">
-        <span class="lbl">꼭 있어야 할 능력</span>
+      <div class="sstep">
+        <div class="stephead"><span class="stepno">4</span>원하는 능력 <span class="opt">선택</span></div>
+        <span class="lbl sub">꼭 있어야 할 능력</span>
         <div id="simReqChips"></div>
         <input id="simReqInput" type="text" autocomplete="off" placeholder="예: 발화, ㅊㅇㄱㅅ">
-      </div>
-      <div class="fld">
-        <span class="lbl">있으면 좋은 능력</span>
+        <span class="lbl sub">있으면 좋은 능력</span>
         <div id="simPrefChips"></div>
         <input id="simPrefInput" type="text" autocomplete="off" placeholder="예: 치유 감소">
       </div>
       <details class="fld">
         <summary>세부 옵션</summary>
         <div class="optgrid">
+          <div><span class="lbl">등급</span>
+            <label class="row" style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" id="simGLegend"> 전설</label>
+            <label class="row" style="display:inline-flex;gap:4px"><input type="checkbox" id="simGMythic"> 초월 <span class="muted">(인게임에서 얻기 힘들어 기본으로 빼요)</span></label></div>
           <label>캐릭터 레벨 (레벨당 오르는 스탯 계산용)<input id="simLevel" type="number" min="1" max="20"></label>
           <label>총 크레딧 상한 (비우면 제한 없음)<input id="simCostCap" type="number" min="0" step="10" placeholder="없음"></label>
           <div><span class="lbl">재료 가격 (크레딧, 0이나 빈칸이면 계산에서 빼요)</span>
@@ -188,7 +240,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
     </section>
     <section class="card" id="simResults">
       <h2>추천 조합</h2>
-      <p class="desc" id="simResultsDesc">조건을 정하고 <b>조합 계산하기</b>를 누르세요. 조합을 누르면 아래에 스탯 합계와 하위템이 나와요.</p>
+      <p class="desc" id="simResultsDesc">왼쪽 1~4단계를 정하고 <b>조합 계산하기</b>를 누르세요.</p>
       <p class="notice">계산 결과는 참고용이에요. 게임 안의 실제 수치·효과와 다를 수 있고, 아이템 능력과 재료 가격은 직접 정리한 자료라 틀리거나 늦게 반영될 수 있어요. <a href="#terms" data-open-terms>자세히 보기</a></p>
       <div id="simList"></div>
       <div id="simDetail" class="detail"></div>
@@ -368,7 +420,7 @@ const ITEM_TABLES = ['ItemWeapon', 'ItemArmor', 'ItemMisc', 'ItemSpecial', 'Item
 const SIM_KEY = 'er_sim_settings';
 // Shop prices of materials, in credits (main mode). Matched to items by Korean name, spaces ignored.
 let DEFAULT_PRICES = { '생명의 나무':200, '운석':200, '미스릴':250, '포스 코어':350, 'VF 혈액 샘플':500 };
-const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'items', 'defs', 'ratio', 'stats'];
+const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'items', 'defs', 'ratio', 'stats'];
 
 const sim = {
   wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{}, min:{}, req:[], pref:[],
@@ -615,10 +667,32 @@ function renderSimStats(){
   const extra = defs.filter(d => !d.main && !d.info).length;
   $('simMoreStats').textContent = sim.showMore ? '주요 스탯만 보기' : `스탯 더 보기 (${extra}개)`;
   $('simMoreStats').hidden = !extra;
+  renderSimPresets();
+}
+const PRESET_DESC = { '평타 딜러':'공격력·공격 속도 중심', '스킬 딜러':'스킬 증폭·쿨감 중심', '브루저':'공격·방어 골고루', '탱커':'체력·방어력 중심' };
+function presetMatch(){
+  const defs = sim.defs || [];
+  const cur = Object.entries(sim.w).filter(([, v]) => v);
+  if(!cur.length) return '';
+  for(const [name, p] of Object.entries(PRESETS)){
+    const pe = Object.entries(p).filter(([k]) => defs.some(d => d.k === k));
+    if(pe.length === cur.length && pe.every(([k, v]) => sim.w[k] === v)) return name;
+  }
+  return '';
+}
+function renderStyleSummary(on){
+  const defs = sim.defs || [];
+  const parts = defs.filter(d => sim.w[d.k]).sort((a, b) => sim.w[b.k] - sim.w[a.k])
+    .map(d => `${esc(d.ko)} <b>${LV_LABEL[Math.max(0, LV.indexOf(sim.w[d.k]))]}</b>`);
+  const mins = defs.filter(d => sim.min[d.k] != null).map(d => `${esc(d.ko)} ${esc(sim.min[d.k])}${d.pct && d.k !== CDR_KEY ? '%' : ''} 이상`);
+  $('simStyleSummary').innerHTML = parts.length || mins.length
+    ? `<b>${on ? esc(on) : '직접 조정'}</b> · ${parts.join(' · ') || '<span class="muted">중요도 없음</span>'}${mins.length ? `<br><span class="muted">최소 목표: ${mins.join(', ')}</span>` : ''}`
+    : '<span class="muted">위에서 스타일을 고르거나 "스탯 직접 조정"에서 중요도를 정해주세요.</span>';
 }
 function renderSimPresets(){
-  $('simPresets').innerHTML = Object.keys(PRESETS).map(p => `<button type="button" class="chip" data-preset="${esc(p)}">${esc(p)}</button>`).join('')
-    + '<button type="button" class="chip" data-preset="">초기화</button>';
+  const on = presetMatch();
+  $('simPresets').innerHTML = Object.keys(PRESETS).map(p => `<button type="button" class="pbtn ${p === on ? 'on' : ''}" data-preset="${esc(p)}"><b>${esc(p)}</b><span>${esc(PRESET_DESC[p] || '')}</span></button>`).join('');
+  renderStyleSummary(on);
 }
 function chipList(arr, kind, label){
   return arr.map(v => `<span class="chipx ${kind === 'fixed' ? 'blue' : ''}">${esc(label(v))}<button type="button" data-del="${kind}" data-v="${esc(v)}" title="빼기">×</button></span>`).join('');
@@ -702,7 +776,7 @@ $('simSettings').addEventListener('click', e => {
     const lv = LV[Number(wb.dataset.w)];
     if(lv) sim.w[k] = lv; else delete sim.w[k];
     wb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === wb));
-    simSave(); return;
+    renderSimPresets(); simSave(); return;
   }
   const pb = e.target.closest('button[data-preset]');
   if(pb){
@@ -716,7 +790,7 @@ $('simStats').addEventListener('input', e => {
   if(!e.target.classList.contains('minIn')) return;
   const k = e.target.closest('.statrow').dataset.k, v = e.target.value.trim();
   if(v === '' || !(Number(v) > 0)) delete sim.min[k]; else sim.min[k] = Number(v);
-  simSave();
+  renderStyleSummary(presetMatch()); simSave();
 });
 $('simMoreStats').addEventListener('click', () => { sim.showMore = !sim.showMore; renderSimStats(); simSave(); });
 $('simWtype').addEventListener('change', e => {
@@ -869,7 +943,7 @@ async function simRun(){
     const totals = defs.map((d, s) => its.reduce((acc2, it) => { const v = itemVal(it, d, level); return uniq[s] ? Math.max(acc2, v) : acc2 + v; }, 0));
     return { ...r, items: its, totals };
   });
-  sim.sel = 0;
+  sim.sel = 0; sim.open = true;
   const ok = sim.results.filter(r => r.pen <= 0).length;
   msg('simMsg', ok ? 'ok' : 'warn',
     `조합 ${total.toLocaleString()}개를 ${secs}초 동안 계산했어요.` +
@@ -899,30 +973,86 @@ function keyTotals(r){
     return `<span class="${short ? 'warn-t' : ''}">${esc(d.ko)} <b>${fmtStat(d, Math.min(x, cap))}</b>${capped ? '<span class="muted">(상한)</span>' : ''}</span>`;
   }).join(' · ');
 }
+function slotHtml(it, k){
+  return `<div class="slot gr-${esc(it.grade)}"><div class="sl">${SLOTS[k].ko}${sim.fixed.includes(it.code) ? ' · 필수' : ''}</div>
+    <div class="g-${esc(it.grade)} nm" style="font-weight:600">${esc(it.name)}</div>
+    <div class="muted" style="font-size:11.5px">${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</div></div>`;
+}
+// what the user asked for, met or not
+function condBadges(r){
+  const have = new Set(r.items.flatMap(it => it.abilities));
+  const { defs, mins, caps } = sim.ctx, out = [];
+  sim.req.forEach(a => out.push(`<span class="badge ${have.has(a) ? 'ok' : 'no'}">${have.has(a) ? '✓' : '✗'} ${esc(a)}</span>`));
+  sim.pref.forEach(a => out.push(`<span class="badge ${have.has(a) ? 'ok' : ''}">${have.has(a) ? '✓' : '–'} ${esc(a)}</span>`));
+  defs.forEach((d, s) => {
+    if(!(mins[s] > 0)) return;
+    const ok = Math.min(r.totals[s], caps[s]) >= mins[s] - 1e-9;
+    out.push(`<span class="badge ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${esc(d.ko)} ${fmtStat(d, mins[s], true)} 이상</span>`);
+  });
+  return out.length ? `<div class="badges">${out.join('')}</div>` : '';
+}
+// stat changes against #1, only for stats the user cares about
+function deltaHtml(r, base){
+  const { defs, caps } = sim.ctx, out = [];
+  defs.forEach((d, s) => {
+    if(!(sim.w[d.k] || sim.min[d.k])) return;
+    const x = Math.min(r.totals[s], caps[s]) - Math.min(base.totals[s], caps[s]);
+    if(Math.abs(x) < 1e-6) return;
+    out.push(`<span class="${x > 0 ? 'up' : 'down'}">${esc(d.ko)} ${x > 0 ? '+' : '−'}${fmtStat(d, Math.abs(x), true)}</span>`);
+  });
+  return out.slice(0, 5).join(' · ');
+}
 function renderSimResults(){
-  const list = $('simList');
-  if(!sim.results.length){ list.innerHTML = '<p class="muted">결과가 없어요.</p>'; $('simDetail').innerHTML = ''; return; }
-  $('simResultsDesc').innerHTML = '점수가 높은 순서예요. 조합을 누르면 아래에 스탯 합계와 하위템이 나와요.';
-  list.innerHTML = sim.results.map((r, n) => `
-    <div class="combo ${n === sim.sel ? 'sel' : ''}" data-n="${n}">
-      <div class="row" style="justify-content:space-between"><b>${n + 1}위</b>
-        <span class="muted" style="font-size:12.5px">${sim.ctx.prices.size ? `<b style="color:#1d2129">${Math.round(r.cost).toLocaleString()} 크레딧</b> · ` : ''}점수 ${r.score.toFixed(2)}${r.pen > 0 ? ' · <span class="warn-t">조건 미달</span>' : ''}</span></div>
-      <div class="slots">${r.items.map((it, k) => `<div class="slot"><div class="sl">${SLOTS[k].ko}${sim.fixed.includes(it.code) ? ' · 필수' : ''}</div>
-        <div class="g-${esc(it.grade)}" style="font-weight:600">${esc(it.name)}</div>
-        <div class="muted" style="font-size:11.5px">${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</div></div>`).join('')}</div>
+  const list = $('simList'), det = $('simDetail');
+  $('simResults').appendChild(det);            // keep the detail box in the page while the list is rebuilt
+  det.hidden = true;
+  if(!sim.results.length){ list.innerHTML = '<p class="muted">결과가 없어요.</p>'; det.innerHTML = ''; return; }
+  $('simResultsDesc').innerHTML = '점수가 높은 순서예요. 맨 위가 추천 빌드이고, 아래는 1위와 <b>달라지는 부위만</b> 보여줘요. 조합을 누르면 바로 아래에 자세한 내용이 열려요.';
+  const base = sim.results[0], priced = sim.ctx.prices.size > 0;
+  const costTxt = r => priced ? `${Math.round(r.cost).toLocaleString()} 크레딧` : '';
+  list.innerHTML = sim.results.map((r, n) => {
+    const isSel = n === sim.sel, isOpen = isSel && sim.open;
+    const cls = `${isSel ? 'sel' : ''} ${isOpen ? 'open' : ''}`;
+    const names = esc(r.items.map(it => it.name).join('|'));
+    const warn = r.pen > 0 ? ' <span class="warn-t" style="font-size:12px">조건 미달</span>' : '';
+    if(n === 0) return `
+    <div class="combo top ${cls}" data-n="0" data-names="${names}">
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <div><span class="toptag">추천 빌드</span><b>1위</b>${warn}</div>
+        <div class="muted" style="font-size:12.5px">${priced ? `<span class="cost-big">${costTxt(r)}</span> · ` : ''}점수 ${r.score.toFixed(2)}</div></div>
+      ${condBadges(r)}
+      <div class="slots">${r.items.map(slotHtml).join('')}</div>
       <div style="margin-top:8px;font-size:12.5px">${keyTotals(r)}</div>
       <div style="margin-top:4px;font-size:12.5px">${abilitySummary(r)}</div>
-    </div>`).join('');
-  renderSimDetail();
+      <div class="more">${isOpen ? '자세한 내용 접기 ▴' : '스탯 · 조합 순서 · 재료 자세히 보기 ▾'}</div>
+    </div>`;
+    const diffs = r.items.map((it, k) => it.code === base.items[k].code ? '' :
+      `<div><span class="sl">${SLOTS[k].ko}</span> <span class="from">${esc(base.items[k].name)}</span> → <b class="g-${esc(it.grade)}">${esc(it.name)}</b></div>`).filter(Boolean);
+    return `
+    <div class="combo mini ${cls}" data-n="${n}" data-names="${names}">
+      <div class="rank">${n + 1}위</div>
+      <div><div class="diff">${diffs.join('')}</div>
+        <div class="delta">${deltaHtml(r, base) || '<span class="muted">고른 스탯은 1위와 같아요</span>'}${warn}</div></div>
+      <div class="meta">${priced ? `<b style="color:var(--ink)">${costTxt(r)}</b><br>` : ''}점수 ${r.score.toFixed(2)}<div class="more">${isOpen ? '접기 ▴' : '자세히 ▾'}</div></div>
+    </div>`;
+  }).join('');
+  const el = list.querySelector(`.combo[data-n="${sim.sel}"]`);
+  if(el && sim.open){ el.after(det); det.hidden = false; renderSimDetail(); }
 }
 $('simList').addEventListener('click', e => {
   const c = e.target.closest('.combo[data-n]'); if(!c) return;
-  sim.sel = Number(c.dataset.n);
-  $('simList').querySelectorAll('.combo').forEach(x => x.classList.toggle('sel', x === c));
-  renderSimDetail();
-  $('simDetail').scrollIntoView({ behavior:'smooth', block:'start' });
+  const n = Number(c.dataset.n);
+  if(n === sim.sel) sim.open = !sim.open; else { sim.sel = n; sim.open = true; }
+  renderSimResults();
+  const el = $('simList').querySelector(`.combo[data-n="${n}"]`);
+  if(el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior:'smooth', block:'start' });
 });
-
+$('simDetail').addEventListener('click', e => {
+  const b = e.target.closest('[data-dtab]'); if(!b) return;
+  sim.dtab = b.dataset.dtab; simSave();
+  $('simDetail').querySelectorAll('[data-dtab]').forEach(x => x.classList.toggle('on', x === b));
+  $('simDetail').querySelectorAll('.dpane').forEach(p => { p.hidden = p.dataset.pane !== sim.dtab; });
+});
 function recipeHtml(code, byCode, depth, leaves){
   const key = String(code), e = byCode.get(key);
   const name = nameFor(code, e ? e.tn : 'Item') || `#${key}`;
@@ -984,13 +1114,13 @@ function renderSimDetail(){
     const recHtml = recs.length
       ? recs.map(({ it: e }) => `<div style="margin:3px 0"><span class="g-Epic" style="font-weight:600">${esc(e.name)}</span> <span class="muted" style="font-size:12px">${esc(itemStatLine(e))}${e.abilities.length ? ' · ' + esc(e.abilities.join(', ')) : ''}</span></div>`).join('')
       : '<span class="muted">추천할 영웅 아이템이 없어요.</span>';
-    return `<div class="slot" style="padding:10px 12px;margin-bottom:8px">
+    return `<div class="slot gr-${esc(it.grade)}" style="padding:10px 12px;margin-bottom:8px">
       <div class="sl">${SLOTS[k].ko}</div>
       <div class="g-${esc(it.grade)}" style="font-weight:700;font-size:14px">${esc(it.name)} <span class="muted" style="font-weight:400;font-size:12px">${esc(GRADE_KO[it.grade] || it.grade)}</span></div>
       <div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(itemStatLine(it))}${it.abilities.length ? ' · 능력: ' + esc(it.abilities.join(', ')) : ''}${prices.size ? ` · <b style="color:#a35200">${costOf(it.code, byCode, prices, costMemo).toLocaleString()} 크레딧</b>` : ''}</div>
       <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div><div class="lbl" style="font-size:12px">조합 트리</div>${tree}</div>
-        <div><div class="lbl" style="font-size:12px">먼저 쓰기 좋은 영웅 아이템</div>${recHtml}</div>
+        <div><div class="lbl" style="font-size:12px">① 먼저 쓰기 좋은 영웅 아이템</div>${recHtml}</div>
+        <div><div class="lbl" style="font-size:12px">② 전설 조합 트리</div>${tree}</div>
       </div></div>`;
   });
   const leafList = [...allLeaves].map(([c, n]) => { const e = byCode.get(c); return { c, n, name: nameFor(c, e ? e.tn : 'Item') || `#${c}`, g: e ? e.row.itemGrade : '' }; })
@@ -1001,16 +1131,13 @@ function renderSimDetail(){
     : '<p class="muted" style="font-size:13px;margin:10px 0 0">가격 데이터가 없어서 크레딧은 계산하지 않았어요.</p>';
   const missingMats = ['ItemMisc', 'ItemSpecial', 'ItemConsumable'].some(n => !state.tables.has(n));
 
+  const tab = ['stats', 'build', 'mats'].includes(sim.dtab) ? sim.dtab : 'stats';
+  const pane = (id, html) => `<div class="dpane" data-pane="${id}"${id === tab ? '' : ' hidden'}>${html}</div>`;
   $('simDetail').innerHTML = `
-    <h3>${sim.sel + 1}위 조합 자세히</h3>
-    ${statTable}
-    ${scoreLine}
-    <h3>부위별 하위템</h3>
-    <p class="desc" style="margin:0 0 8px">"먼저 쓰기 좋은 영웅 아이템"은 같은 부위의 영웅 등급 중 고른 스탯 조건에 가장 잘 맞는 아이템이에요. 전설로 바꾸기 전까지 쓰기 좋아요.${missingMats ? ' 재료 테이블이 없어서 조합 트리가 중간에 끊길 수 있어요.' : ''}</p>
-    ${perItem.join('')}
-    <h3>필요한 기본 재료 (전부 합친 개수)</h3>
-    <div class="row" style="gap:4px">${leafHtml || '<span class="muted">재료 정보가 없어요.</span>'}</div>
-    ${costHtml}`;
+    <div class="dtabs">${[['stats', '스탯'], ['build', '조합 순서'], ['mats', '재료·크레딧']].map(([id, l]) => `<button type="button" data-dtab="${id}" class="${id === tab ? 'on' : ''}">${l}</button>`).join('')}</div>
+    ${pane('stats', statTable + scoreLine)}
+    ${pane('build', `<p class="desc" style="margin:0 0 8px">부위마다 ① 영웅 아이템을 먼저 맞춰 쓰다가 ② 재료를 모아 전설로 바꾸는 순서예요. 영웅 추천은 같은 부위 영웅 아이템 중 고른 스탯 조건에 가장 잘 맞는 거예요.${missingMats ? ' 재료 테이블이 없어서 조합 트리가 중간에 끊길 수 있어요.' : ''}</p>${perItem.join('')}`)}
+    ${pane('mats', `<div class="lbl">필요한 기본 재료 (전부 합친 개수)</div><div class="row" style="gap:4px">${leafHtml || '<span class="muted">재료 정보가 없어요.</span>'}</div>${costHtml}`)}`;
 }
 
 
