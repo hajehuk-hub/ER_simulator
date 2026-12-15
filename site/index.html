@@ -155,10 +155,14 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .combo .more{font-size:12px;color:#2848a8;margin-top:8px}
 .combo.mini{padding:9px 12px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:6px}
 .combo.mini .rank{font-weight:700;font-size:13px}
-.combo.mini .diff{font-size:12.5px;line-height:1.65}
-.combo.mini .diff .sl{color:var(--muted);font-size:11.5px;margin-right:2px}
-.combo.mini .diff .from{color:var(--muted);text-decoration:line-through}
-.combo.mini .delta{font-size:11.5px;margin-top:1px}
+.mslots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.mslot{min-width:0;padding:3px 6px;border:1px solid var(--line);border-top-width:2px;border-radius:6px;background:#fafbfc;font-size:12px;line-height:1.35}
+.mslot .sl{display:block;font-size:10.5px;color:var(--muted)}
+.mslot b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mslot.gr-Epic{border-top-color:#9775fa}.mslot.gr-Legend{border-top-color:#f2c200}.mslot.gr-Mythic{border-top-color:#e03131}
+.mslot.chg{background:#fff8db}
+.combo.mini .delta{font-size:11.5px;margin-top:4px}
+@media (max-width:700px){.mslots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .combo.mini .meta{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
 .combo.mini .meta .more{margin-top:2px}
 .up{color:var(--ok)}.down{color:var(--err)}
@@ -184,7 +188,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
 
 .pubwrap{max-width:1760px;margin:0 auto;padding:16px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
 .pubwrap main{max-width:none;margin:0;padding:0 0 40px;min-width:0;grid-column:1;grid-row:1}
-.side{grid-column:2;grid-row:1;position:sticky;top:12px;background:#1d2129;color:#fff;border-radius:12px;padding:18px 18px 16px}
+.side{word-break:keep-all;grid-column:2;grid-row:1;position:sticky;top:12px;background:#1d2129;color:#fff;border-radius:12px;padding:18px 18px 16px}
 .side h1{margin:0 0 6px;font-size:18px;line-height:1.35}
 .side .sidedesc{margin:0;color:#c5cad3;font-size:12.5px;line-height:1.55}
 .sidestatus{margin-top:12px;padding-top:12px;border-top:1px solid #343b48}
@@ -194,12 +198,20 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
 .sidestatus b{color:#fff}
 .sidestatus .muted{color:#98a1b0}
 .sidestatus .warn-t{color:#ffa8a8}
+.sidestatus .pkv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0;border-bottom:1px solid #2b313c;font-size:12.5px;color:#aeb6c4}
+.sidestatus .pkv b{text-align:right}
+.sidestatus .pprice{margin-top:12px}
+.sidestatus .ptitle{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:2px}
+.sidestatus .ptitle .muted{font-weight:400;font-size:11.5px;margin-left:4px}
 @media (max-width:1399px){
   .pubwrap{grid-template-columns:1fr;padding-top:0}
   .pubwrap main{grid-column:auto;grid-row:auto}
   .side{grid-column:auto;grid-row:auto;position:static;border-radius:0;margin:0 -20px;padding:14px 28px}
   .side .sidedesc{display:none}
-  .sidestatus{margin-top:8px;padding-top:8px}
+  .sidestatus{margin-top:8px;padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
+  .sidestatus .pstat,.sidestatus .pprice{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0}
+  .sidestatus .ptitle{margin:0}
+  .sidestatus .pkv{border:none;padding:0;gap:5px}
 }
 .foot{max-width:1760px;margin:8px auto 28px;padding:0 20px;color:var(--muted);font-size:12px;line-height:1.6}
 .foot p{margin:0 0 6px}
@@ -681,11 +693,12 @@ function renderPublicStatus(){
   else {
     const when = info.updatedAt ? new Date(info.updatedAt).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }) : '알 수 없음';
     const legends = (sim.items || []).filter(i => i.completed && i.grade === 'Legend').length;
-    html = `<p class="desc" style="margin:0">게임 데이터 기준 <b>${esc(when)}</b> · 전설 장비 ${legends.toLocaleString()}개 · 이터널 리턴 Open API에서 자동으로 업데이트돼요.</p>`;
+    const kv = (k, v) => `<div class="pkv"><span>${k}</span><b>${v}</b></div>`;
+    html = `<div class="pstat">${kv('데이터 기준', esc(when))}${kv('전설 장비', legends.toLocaleString() + '개')}${kv('업데이트', 'Open API 자동')}</div>`;
     const found = priceInfo().list.filter(w => w.codes);
-    if(found.length) html += `<p class="desc" style="margin:6px 0 0">재료 가격: ${found.map(w => `<b>${esc(w.gameName || w.label)}</b> ${w.price.toLocaleString()}`).join(', ')} 크레딧 <span class="muted">(세부 옵션에서 바꿀 수 있어요)</span></p>`;
+    if(found.length) html += `<div class="pprice"><div class="ptitle">재료 가격 <span class="muted">크레딧 · 세부 옵션에서 변경</span></div>${found.map(w => kv(esc(w.gameName || w.label), w.price.toLocaleString())).join('')}</div>`;
     const un = unfilledItems().filter(i => i.grade === 'Legend' && !i.mode);
-    if(un.length) html += `<p class="desc" style="margin:6px 0 0">아직 능력 정보가 정리되지 않은 전설 장비: ${un.slice(0, 12).map(i => esc(i.name)).join(', ')}${un.length > 12 ? ' 외 ' + (un.length - 12) + '개' : ''} <span class="muted">(이 장비는 능력이 없는 것으로 계산돼요)</span></p>`;
+    if(un.length) html += `<p class="desc" style="margin:10px 0 0">능력 정보가 아직 없는 전설 장비: ${un.slice(0, 12).map(i => esc(i.name)).join(', ')}${un.length > 12 ? ' 외 ' + (un.length - 12) + '개' : ''} <span class="muted">(능력이 없는 것으로 계산돼요)</span></p>`;
   }
   $('simStatus').innerHTML = html;
 }
@@ -1081,7 +1094,7 @@ function renderSimResults(){
   $('simResults').appendChild(det);            // keep the detail box in the page while the list is rebuilt
   det.hidden = true;
   if(!sim.results.length){ list.innerHTML = '<p class="muted">결과가 없어요.</p>'; det.innerHTML = ''; return; }
-  $('simResultsDesc').innerHTML = '점수가 높은 순서예요. 맨 위가 추천 빌드이고, 아래는 1위와 <b>달라지는 부위만</b> 보여줘요. 조합을 누르면 바로 아래에 자세한 내용이 열려요.';
+  $('simResultsDesc').innerHTML = '점수가 높은 순서예요. 노란 칸은 1위와 다른 부위예요. 조합을 누르면 바로 아래에 자세한 내용이 열려요.';
   const base = sim.results[0], priced = sim.ctx.prices.size > 0;
   const costTxt = r => priced ? `${Math.round(r.cost).toLocaleString()} 크레딧` : '';
   list.innerHTML = sim.results.map((r, n) => {
@@ -1100,12 +1113,14 @@ function renderSimResults(){
       <div style="margin-top:4px;font-size:12.5px">${abilitySummary(r)}</div>
       <div class="more">${isOpen ? '자세한 내용 접기 ▴' : '스탯 · 조합 순서 · 재료 자세히 보기 ▾'}</div>
     </div>`;
-    const diffs = r.items.map((it, k) => it.code === base.items[k].code ? '' :
-      `<div><span class="sl">${SLOTS[k].ko}</span> <span class="from">${esc(base.items[k].name)}</span> → <b class="g-${esc(it.grade)}">${esc(it.name)}</b></div>`).filter(Boolean);
+    const cells = r.items.map((it, k) => {
+      const chg = it.code !== base.items[k].code;
+      return `<div class="mslot gr-${esc(it.grade)}${chg ? ' chg' : ''}" title="${esc(SLOTS[k].ko + (chg ? ' · 1위와 다른 부위' : '') + (it.abilities.length ? ' · ' + it.abilities.join(', ') : ''))}"><span class="sl">${SLOTS[k].ko}</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b></div>`;
+    }).join('');
     return `
     <div class="combo mini ${cls}" data-n="${n}" data-names="${names}">
       <div class="rank">${n + 1}위</div>
-      <div><div class="diff">${diffs.join('')}</div>
+      <div style="min-width:0"><div class="mslots">${cells}</div>
         <div class="delta">${deltaHtml(r, base) || '<span class="muted">고른 스탯은 1위와 같아요</span>'}${warn}</div></div>
       <div class="meta">${priced ? `<b style="color:var(--ink)">${costTxt(r)}</b><br>` : ''}점수 ${r.score.toFixed(2)}<div class="more">${isOpen ? '접기 ▴' : '자세히 ▾'}</div></div>
     </div>`;
