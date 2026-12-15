@@ -109,13 +109,23 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .g-Common{color:#6b7280}.g-Uncommon{color:#2b8a3e}.g-Rare{color:#1c7ed6}.g-Epic{color:#7048e8}.g-Legend{color:#a87400}.g-Mythic{color:#e03131}
 .slot.gr-Epic{border-top:3px solid #9775fa}.slot.gr-Legend{border-top:3px solid #f2c200}.slot.gr-Mythic{border-top:3px solid #e03131}
 /* steps */
-.sstep{margin:0;padding:14px 0;border-top:1px solid #f0f1f3}
-.sstep.first{border-top:none;padding-top:4px}
+.stepper{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0;margin:4px 0 14px}
+.stepper button{width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12px;color:#495057;line-height:1.25}
+.stepper button:hover{border-color:#c8ccd2;background:#fff}
+.stepper .stepno{background:#adb5bd;width:20px;height:20px;font-size:11px}
+.stepper button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.stepper button.on .stepno{background:var(--accent)}
+.stepper small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.spage{min-height:240px}
+.spage input[type=text]{width:100%;margin-top:6px}
+.spage .sub{font-size:12.5px;margin:12px 0 2px}
+.stepnav{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;padding-top:12px;border-top:1px solid #f0f1f3}
+.stepnav button{min-width:88px}
+.stepnav button:disabled{opacity:.4;cursor:default}
+@media (min-width:1051px){#simSettings{position:sticky;top:12px}}
 .stephead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
 .stepno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;flex:none}
 .stephead .opt{font-weight:400;font-size:12px;color:var(--muted)}
-.sstep input[type=text]{width:100%;margin-top:6px}
-.sstep .sub{font-size:12.5px;margin:10px 0 2px}
 .presetgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pbtn{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
 .pbtn b{display:block;font-size:13.5px;color:var(--ink)}
@@ -187,30 +197,29 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
   <div class="simgrid">
     <section class="card" id="simSettings">
       <h2>조건</h2>
-      <div class="sstep first">
+      <ol class="stepper" id="simStepper"></ol>
+      <div class="spage" data-step="1">
         <label class="stephead" for="simWtype"><span class="stepno">1</span>무기 종류</label>
         <select id="simWtype" style="width:100%"></select>
+        <p class="desc" style="margin:10px 0 0">쓰려는 무기 종류를 골라요. 무기는 이 종류 안에서만 골라요.</p>
       </div>
-      <div class="sstep">
+      <div class="spage" data-step="2" hidden>
         <div class="stephead"><span class="stepno">2</span>필수 아이템 <span class="opt">선택 · 최대 4개, 부위가 달라야 해요</span></div>
         <div id="simFixedChips"></div>
         <input id="simFixedInput" type="text" autocomplete="off" placeholder="아이템 이름 (예: 주작자문, ㅈㅈㅈㅁ)">
+        <p class="desc" style="margin:10px 0 0">꼭 넣고 싶은 아이템이 있으면 골라요. 없으면 그냥 다음으로 넘어가도 돼요.</p>
       </div>
-      <div class="sstep">
-        <div class="stephead"><span class="stepno">3</span>플레이 스타일</div>
-        <div id="simPresets" class="presetgrid"></div>
-        <div id="simStyleSummary" class="stylesum"></div>
-        <details class="statbox" id="simStatBox">
-          <summary>스탯 직접 조정</summary>
-          <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요.</p>
-          <div id="simStats"></div>
-          <div class="row" style="justify-content:space-between">
-            <button type="button" id="simMoreStats" class="linkbtn">스탯 더 보기</button>
-            <button type="button" class="linkbtn" data-preset="">스탯 초기화</button>
-          </div>
-        </details>
+      <div class="spage" data-step="3" hidden>
+        <div class="stephead"><span class="stepno">3</span>원하는 스탯</div>
+        <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:2px"><span class="muted" style="font-size:12px">빠르게 채우기</span><span class="row" id="simPresets" style="gap:4px;flex-wrap:wrap"></span></div>
+        <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요.</p>
+        <div id="simStats"></div>
+        <div class="row" style="justify-content:space-between">
+          <button type="button" id="simMoreStats" class="linkbtn">스탯 더 보기</button>
+          <button type="button" class="linkbtn" data-preset="">스탯 초기화</button>
+        </div>
       </div>
-      <div class="sstep">
+      <div class="spage" data-step="4" hidden>
         <div class="stephead"><span class="stepno">4</span>원하는 능력 <span class="opt">선택</span></div>
         <span class="lbl sub">꼭 있어야 할 능력</span>
         <div id="simReqChips"></div>
@@ -219,8 +228,8 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
         <div id="simPrefChips"></div>
         <input id="simPrefInput" type="text" autocomplete="off" placeholder="예: 치유 감소">
       </div>
-      <details class="fld">
-        <summary>세부 옵션</summary>
+      <div class="spage" data-step="5" hidden>
+        <div class="stephead"><span class="stepno">5</span>세부 옵션 <span class="opt">보통은 그대로 둬도 돼요</span></div>
         <div class="optgrid">
           <div><span class="lbl">등급</span>
             <label class="row" style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" id="simGLegend"> 전설</label>
@@ -230,11 +239,16 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
           <div><span class="lbl">재료 가격 (크레딧, 0이나 빈칸이면 계산에서 빼요)</span>
             <div id="simPrices" class="row" style="gap:4px 14px;flex-wrap:wrap;margin-top:4px"></div>
             <button type="button" id="simPricesReset" style="margin-top:6px;font-size:12px;padding:3px 8px">기본 가격으로 되돌리기</button></div>
-          <label class="row" style="gap:4px"><input type="checkbox" id="simExclMode">다른 모드 전용으로 보이는 아이템 빼기</label>
-          <label class="row" style="gap:4px"><input type="checkbox" id="simExclOnly">특정 실험체 전용 방어구 빼기</label>
-          <label class="row" style="gap:4px"><input type="checkbox" id="simPrecise">정밀 탐색 (모든 조합을 다 계산해요. 끄면 부위별 유력 후보만 계산해서 더 빨라요)</label>
+          <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simExclMode" style="margin-top:3px;flex:none"><span>다른 모드 전용으로 보이는 아이템 빼기</span></label>
+          <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simExclOnly" style="margin-top:3px;flex:none"><span>특정 실험체 전용 방어구 빼기</span></label>
+          <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simPrecise" style="margin-top:3px;flex:none"><span>정밀 탐색 (모든 조합을 다 계산해요. 끄면 부위별 유력 후보만 계산해서 더 빨라요)</span></label>
         </div>
-      </details>
+      </div>
+      <div class="stepnav">
+        <button type="button" id="simPrev">‹ 이전</button>
+        <span class="muted" id="simStepPos" style="font-size:12.5px">1 / 5</span>
+        <button type="button" id="simNext">다음 ›</button>
+      </div>
       <button type="button" class="primary" id="simRun" style="width:100%;padding:11px">조합 계산하기</button>
       <div id="simMsg" class="msg"></div>
     </section>
@@ -420,7 +434,7 @@ const ITEM_TABLES = ['ItemWeapon', 'ItemArmor', 'ItemMisc', 'ItemSpecial', 'Item
 const SIM_KEY = 'er_sim_settings';
 // Shop prices of materials, in credits (main mode). Matched to items by Korean name, spaces ignored.
 let DEFAULT_PRICES = { '생명의 나무':200, '운석':200, '미스릴':250, '포스 코어':350, 'VF 혈액 샘플':500 };
-const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'items', 'defs', 'ratio', 'stats'];
+const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'step', 'items', 'defs', 'ratio', 'stats'];
 
 const sim = {
   wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{}, min:{}, req:[], pref:[],
@@ -446,7 +460,27 @@ function simSave(){
     o.v = 2;
     localStorage.setItem(SIM_KEY, JSON.stringify(o));
   }catch(e){}
+  renderStepper();
 }
+// conditions are shown one page at a time; the list on top shows what each page holds
+function renderStepper(){
+  const box = document.getElementById('simStepper'); if(!box) return;
+  const cur = Math.min(5, Math.max(1, sim.step || 1));
+  const nAb = sim.req.length + sim.pref.length, nW = Object.values(sim.w).filter(Boolean).length;
+  const steps = [
+    ['무기', WTYPE_KO[sim.wtype] || sim.wtype || '–'],
+    ['필수 아이템', sim.fixed.length ? sim.fixed.length + '개' : '없음'],
+    ['스탯', nW ? nW + '개' : '미선택'],
+    ['능력', nAb ? nAb + '개' : '없음'],
+    ['세부 옵션', sim.grades.Mythic ? '초월 포함' : '기본'],
+  ];
+  box.innerHTML = steps.map(([t, sub], i) => `<li><button type="button" data-step="${i + 1}" class="${i + 1 === cur ? 'on' : ''}"><span class="stepno">${i + 1}</span><span>${t}</span><small>${esc(sub)}</small></button></li>`).join('');
+  document.querySelectorAll('#simSettings .spage').forEach(p => { p.hidden = Number(p.dataset.step) !== cur; });
+  $('simPrev').disabled = cur === 1;
+  $('simNext').disabled = cur === 5;
+  $('simStepPos').textContent = `${cur} / 5`;
+}
+function goStep(n){ sim.step = Math.min(5, Math.max(1, n)); renderStepper(); }
 
 const popcnt = x => { x = x - ((x >> 1) & 0x55555555); x = (x & 0x33333333) + ((x >> 2) & 0x33333333); return (((x + (x >> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; };
 const isModeSpecific = r => { const v = r.modeType; return !(v === undefined || v === null || v === 0 || v === '' || v === '0' || /^none$/i.test(String(v))); };
@@ -667,32 +701,9 @@ function renderSimStats(){
   const extra = defs.filter(d => !d.main && !d.info).length;
   $('simMoreStats').textContent = sim.showMore ? '주요 스탯만 보기' : `스탯 더 보기 (${extra}개)`;
   $('simMoreStats').hidden = !extra;
-  renderSimPresets();
-}
-const PRESET_DESC = { '평타 딜러':'공격력·공격 속도 중심', '스킬 딜러':'스킬 증폭·쿨감 중심', '브루저':'공격·방어 골고루', '탱커':'체력·방어력 중심' };
-function presetMatch(){
-  const defs = sim.defs || [];
-  const cur = Object.entries(sim.w).filter(([, v]) => v);
-  if(!cur.length) return '';
-  for(const [name, p] of Object.entries(PRESETS)){
-    const pe = Object.entries(p).filter(([k]) => defs.some(d => d.k === k));
-    if(pe.length === cur.length && pe.every(([k, v]) => sim.w[k] === v)) return name;
-  }
-  return '';
-}
-function renderStyleSummary(on){
-  const defs = sim.defs || [];
-  const parts = defs.filter(d => sim.w[d.k]).sort((a, b) => sim.w[b.k] - sim.w[a.k])
-    .map(d => `${esc(d.ko)} <b>${LV_LABEL[Math.max(0, LV.indexOf(sim.w[d.k]))]}</b>`);
-  const mins = defs.filter(d => sim.min[d.k] != null).map(d => `${esc(d.ko)} ${esc(sim.min[d.k])}${d.pct && d.k !== CDR_KEY ? '%' : ''} 이상`);
-  $('simStyleSummary').innerHTML = parts.length || mins.length
-    ? `<b>${on ? esc(on) : '직접 조정'}</b> · ${parts.join(' · ') || '<span class="muted">중요도 없음</span>'}${mins.length ? `<br><span class="muted">최소 목표: ${mins.join(', ')}</span>` : ''}`
-    : '<span class="muted">위에서 스타일을 고르거나 "스탯 직접 조정"에서 중요도를 정해주세요.</span>';
 }
 function renderSimPresets(){
-  const on = presetMatch();
-  $('simPresets').innerHTML = Object.keys(PRESETS).map(p => `<button type="button" class="pbtn ${p === on ? 'on' : ''}" data-preset="${esc(p)}"><b>${esc(p)}</b><span>${esc(PRESET_DESC[p] || '')}</span></button>`).join('');
-  renderStyleSummary(on);
+  $('simPresets').innerHTML = Object.keys(PRESETS).map(p => `<button type="button" class="chip" data-preset="${esc(p)}">${esc(p)}</button>`).join('');
 }
 function chipList(arr, kind, label){
   return arr.map(v => `<span class="chipx ${kind === 'fixed' ? 'blue' : ''}">${esc(label(v))}<button type="button" data-del="${kind}" data-v="${esc(v)}" title="빼기">×</button></span>`).join('');
@@ -717,13 +728,16 @@ function unfilledItems(){
   return (sim.items || []).filter(i => i.completed && /^(Legend|Mythic)$/.test(i.grade) && !i.known);
 }
 function itemKind(i){ return (i.slot === 'Weapon' ? `무기 · ${WTYPE_KO[i.wtype] || i.wtype}` : slotKo(i.slot)) + (i.mode ? ' · 다른 모드 전용으로 보임' : '') + (i.only && i.slot !== 'Weapon' ? ' · 실험체 전용' : ''); }
+$('simStepper').addEventListener('click', e => { const b = e.target.closest('button[data-step]'); if(b) goStep(Number(b.dataset.step)); });
+$('simPrev').addEventListener('click', () => goStep((sim.step || 1) - 1));
+$('simNext').addEventListener('click', () => goStep((sim.step || 1) + 1));
 function simRefresh(){
   autoApplyDraft();
   const items = simItems();
   sim.items = items;
   renderSimStatus();
   if(items){ computeDefs(items); }
-  renderSimWtypes(); renderSimStats(); renderSimChips(); renderSimInputs();
+  renderSimWtypes(); renderSimStats(); renderSimChips(); renderSimInputs(); renderStepper();
 }
 document.addEventListener('er-data', debounce(simRefresh, 250));
 
@@ -776,7 +790,7 @@ $('simSettings').addEventListener('click', e => {
     const lv = LV[Number(wb.dataset.w)];
     if(lv) sim.w[k] = lv; else delete sim.w[k];
     wb.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === wb));
-    renderSimPresets(); simSave(); return;
+    simSave(); return;
   }
   const pb = e.target.closest('button[data-preset]');
   if(pb){
@@ -790,7 +804,7 @@ $('simStats').addEventListener('input', e => {
   if(!e.target.classList.contains('minIn')) return;
   const k = e.target.closest('.statrow').dataset.k, v = e.target.value.trim();
   if(v === '' || !(Number(v) > 0)) delete sim.min[k]; else sim.min[k] = Number(v);
-  renderStyleSummary(presetMatch()); simSave();
+  simSave();
 });
 $('simMoreStats').addEventListener('click', () => { sim.showMore = !sim.showMore; renderSimStats(); simSave(); });
 $('simWtype').addEventListener('change', e => {
