@@ -294,7 +294,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
           <label>치명타 확률 상한 % <span class="muted">(넘는 만큼은 점수에 안 넣어요. 특성 등으로 치명타가 따로 붙으면 그만큼 낮춰요)</span><input id="simCritCap" type="number" min="1" max="100" step="5"></label>
           <label>역할 엄격도 <span class="muted">(고른 스탯과 상관없는 스탯에 성능을 많이 쓴 아이템을 얼마나 깎을지)</span>
             <select id="simStrict" style="margin-left:6px"><option value="off">끔</option><option value="low">약</option><option value="mid">중 (기본)</option><option value="high">강</option></select></label>
-          <div><span class="lbl">전설 재료 <span class="muted" style="font-weight:400">(가격은 크레딧 · 최대 개수는 조합 전체 기준, 빈칸이면 제한 없음)</span></span>
+          <div><span class="lbl">전설 재료 <span class="muted" style="font-weight:400">(가격은 크레딧 · 최대 개수는 조합 전체 기준 · 0이면 아예 안 써요, 빈칸이면 제한 없음)</span></span>
             <div id="simPrices" class="mattbl"></div>
             <button type="button" id="simPricesReset" style="margin-top:6px;font-size:12px;padding:3px 8px">기본값으로 되돌리기</button></div>
           <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simExclMode" style="margin-top:3px;flex:none"><span>다른 모드 전용으로 보이는 아이템 빼기</span></label>
@@ -612,14 +612,15 @@ function costOf(code, byCode, prices, memo, depth = 0){
 }
 // legendary materials with a per-build limit, matched to item codes by Korean name
 function materialIndex(){
-  const labels = Object.keys(sim.matCaps || {}).filter(n => Number(sim.matCaps[n]) > 0);
+  const capOf = n => { const v = sim.matCaps[n]; return v === null || v === undefined || v === '' ? null : Number(v); };
+  const labels = Object.keys(sim.matCaps || {}).filter(n => { const v = capOf(n); return v !== null && Number.isFinite(v) && v >= 0; });
   const want = new Map(labels.map((n, i) => [normName(n), i]));
   const byCode = new Map();
   if(want.size) for(const [code, e] of rowsByCode()){
     const nm = nameFor(code, e.tn), i = nm ? want.get(normName(nm)) : undefined;
     if(i !== undefined) byCode.set(code, i);
   }
-  return { labels, caps: labels.map(n => Number(sim.matCaps[n])), byCode };
+  return { labels, caps: labels.map(capOf), byCode };
 }
 // how many of each limited material an item's whole recipe uses
 function matVec(code, byCode, mi, memo, depth = 0){
@@ -943,12 +944,13 @@ $('simCritCap').addEventListener('change', e => { const v = Math.round(Number(e.
 function renderSimPrices(){
   const names = [...new Set([...Object.keys(DEFAULT_PRICES), ...Object.keys(sim.prices || {}), ...Object.keys(DEFAULT_MATCAPS), ...Object.keys(sim.matCaps || {})])];
   const num = v => Number(v) > 0 ? Number(v) : '';
+  const capv = v => v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? '' : Number(v);
   $('simPrices').innerHTML = '<span class="h">재료</span><span class="h">가격</span><span class="h">최대 개수</span>'
-    + names.map(n => `<span>${esc(n)}</span><input type="number" min="0" step="10" data-price="${esc(n)}" value="${num(sim.prices[n])}" placeholder="0" aria-label="${esc(n)} 가격"><input type="number" min="0" step="1" data-cap="${esc(n)}" value="${num(sim.matCaps[n])}" placeholder="없음" aria-label="${esc(n)} 최대 개수">`).join('');
+    + names.map(n => `<span>${esc(n)}</span><input type="number" min="0" step="10" data-price="${esc(n)}" value="${num(sim.prices[n])}" placeholder="0" aria-label="${esc(n)} 가격"><input type="number" min="0" step="1" data-cap="${esc(n)}" value="${capv(sim.matCaps[n])}" placeholder="제한 없음" aria-label="${esc(n)} 최대 개수">`).join('');
 }
 $('simPrices').addEventListener('change', e => {
   const c = e.target.dataset && e.target.dataset.cap;
-  if(c){ const v = Math.floor(Number(e.target.value)); sim.matCaps[c] = v > 0 ? v : 0; simSave(); return; }
+  if(c){ const raw = e.target.value.trim(), v = Math.floor(Number(raw)); sim.matCaps[c] = raw === '' || !(v >= 0) ? null : v; simSave(); return; }
   const n = e.target.dataset && e.target.dataset.price; if(!n) return;
   const v = Number(e.target.value); sim.prices[n] = v > 0 ? v : 0; sim.pricesCustom = true;
   simSave(); renderSimStatus();
@@ -1072,14 +1074,17 @@ async function simRun(){
     const m = mk[5], missing = popcnt(reqMask & ~m);
     pen += missing;
     if(costCap && cacc[5] > costCap) pen += (cacc[5] - costCap) / costCap;
-    for(let i = 0; i < M; i++) if(macc[5][i] > mi.caps[i]) pen += 0.3 * (macc[5][i] - mi.caps[i]);   // -3 per extra material: below a missing required ability (-10)
+    let mex = 0;
+    for(let i = 0; i < M; i++) if(macc[5][i] > mi.caps[i]) mex += macc[5][i] - mi.caps[i];
     sc += 2 * popcnt(m & prefMask) - racc[5];
-    const score = sc - 10 * pen;
-    if(top.length < TOPN || score > worst){
-      top.push({ score, pen, missing, cost: cacc[5], rpen: racc[5], mats: Array.from(macc[5]), pick: Array.from(pick) });
-      top.sort((a, b) => b.score - a.score);
+    const score = sc - 10 * pen - 3 * mex;
+    // rank: missing required abilities first, then going over a material limit, then the score
+    const rk = score - 1e6 * missing - 1e4 * mex;
+    if(top.length < TOPN || rk > worst){
+      top.push({ score, rk, pen, mex, missing, cost: cacc[5], rpen: racc[5], mats: Array.from(macc[5]), pick: Array.from(pick) });
+      top.sort((a, b) => b.rk - a.rk);
       if(top.length > TOPN) top.pop();
-      worst = top[top.length - 1].score;
+      worst = top[top.length - 1].rk;
     }
   };
   let done = 0, last = performance.now();
@@ -1116,7 +1121,7 @@ async function simRun(){
     return { ...r, items: its, totals, fits: r.pick.map((j, k) => roles[k][j].fit) };
   });
   sim.sel = 0; sim.open = true;
-  const ok = sim.results.filter(r => r.pen <= 0).length;
+  const ok = sim.results.filter(r => r.pen <= 0 && !r.mex).length;
   msg('simMsg', ok ? 'ok' : 'warn',
     `조합 ${total.toLocaleString()}개를 ${secs}초 동안 계산했어요.` +
     (ok ? '' : ' 조건을 모두 만족하는 조합이 없어서, 가장 가까운 조합을 보여줘요. 최소값이나 필수 능력을 줄여보세요.') +
@@ -1189,7 +1194,7 @@ function renderSimResults(){
     const isSel = n === sim.sel, isOpen = isSel && sim.open;
     const cls = `${isSel ? 'sel' : ''} ${isOpen ? 'open' : ''}`;
     const names = esc(r.items.map(it => it.name).join('|'));
-    const warn = r.pen > 0 ? ' <span class="warn-t" style="font-size:12px">조건 미달</span>' : '';
+    const warn = r.pen > 0 || r.mex > 0 ? ' <span class="warn-t" style="font-size:12px">조건 미달</span>' : '';
     if(n === 0) return `
     <div class="combo top ${cls}" data-n="0" data-names="${names}">
       <div class="row" style="justify-content:space-between;align-items:baseline">
@@ -1310,7 +1315,8 @@ function renderSimDetail(){
   const scoreLine = `<p style="font-size:13px;margin:8px 0 0">점수 ${r.score.toFixed(2)} = 스탯 ${statSum.toFixed(2)}`
     + (prefHit.length ? ` + 있으면 좋은 능력 ${(prefHit.length * 2).toFixed(2)} (${prefHit.map(esc).join(', ')} × 2점)` : '')
     + (r.rpen > 0.005 ? ` − 역할 감점 ${r.rpen.toFixed(2)}` : '')
-    + (r.pen > 0 ? ` − 조건 미달 감점 ${(r.pen * 10).toFixed(2)}` : '') + `</p>`
+    + (r.pen > 0 ? ` − 조건 미달 감점 ${(r.pen * 10).toFixed(2)}` : '')
+    + (r.mex > 0 ? ` − 재료 초과 감점 ${(r.mex * 3).toFixed(2)}` : '') + `</p>`
     + (r.rpen > 0.005 ? '<p class="muted" style="font-size:12px;margin:2px 0 0">역할 감점: 고른 스탯과 상관없는 스탯(✕는 더 크게)에 성능을 쓴 만큼 깎았어요. 세부 옵션의 역할 엄격도로 조절해요.</p>' : '');
 
   const byCode = rowsByCode();
