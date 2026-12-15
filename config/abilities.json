@@ -1,0 +1,2962 @@
+{
+ "format": "er-item-skills-draft/1",
+ "source": "나무위키(2026-09~12) 정리 + 사용자 확인(쌍검, 성법의)",
+ "count": 303,
+ "unreadPages": [],
+ "needsCheck": [],
+ "items": [
+  {
+   "name": "마탄의 사수",
+   "grade": "전설",
+   "page": "권총",
+   "none": false,
+   "abilities": [
+    "마탄"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "악켈테",
+   "grade": "전설",
+   "page": "권총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "알타이르",
+   "grade": "전설",
+   "page": "권총",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "플라즈마 건",
+   "grade": "전설",
+   "page": "권총",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하이 눈",
+   "grade": "초월",
+   "page": "권총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하이 눈-진홍",
+   "grade": "초월",
+   "page": "권총",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하이 눈-새벽",
+   "grade": "초월",
+   "page": "권총",
+   "none": false,
+   "abilities": [
+    "마탄"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "원더풀 투나잇",
+   "grade": "전설",
+   "page": "기타",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "캡틴 페퍼",
+   "grade": "전설",
+   "page": "기타",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "프리 버드",
+   "grade": "전설",
+   "page": "기타",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "헤븐즈 도어",
+   "grade": "전설",
+   "page": "기타",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하트 브레이커",
+   "grade": "초월",
+   "page": "기타",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하트 브레이커-진홍",
+   "grade": "초월",
+   "page": "기타",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하트 브레이커-새벽",
+   "grade": "초월",
+   "page": "기타",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "소울 리퍼",
+   "grade": "전설",
+   "page": "단검",
+   "none": false,
+   "abilities": [
+    "신속 - 루드라의 단검"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "악의",
+   "grade": "전설",
+   "page": "단검",
+   "none": false,
+   "abilities": [
+    "집행자"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "월식",
+   "grade": "전설",
+   "page": "단검",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "프라가라흐",
+   "grade": "전설",
+   "page": "단검",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비색 단검",
+   "grade": "초월",
+   "page": "단검",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비색 단검-진홍",
+   "grade": "초월",
+   "page": "단검",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비색 단검-새벽",
+   "grade": "초월",
+   "page": "단검",
+   "none": false,
+   "abilities": [
+    "집행자"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "발키리",
+   "grade": "전설",
+   "page": "돌격 소총",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "엔데버 AX",
+   "grade": "전설",
+   "page": "돌격 소총",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "저지먼트",
+   "grade": "전설",
+   "page": "돌격 소총",
+   "none": false,
+   "abilities": [
+    "연장 총열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "피안화",
+   "grade": "전설",
+   "page": "돌격 소총",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "헬파이어",
+   "grade": "초월",
+   "page": "돌격 소총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "헬파이어-진홍",
+   "grade": "초월",
+   "page": "돌격 소총",
+   "none": false,
+   "abilities": [
+    "연장 총열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "헬파이어-새벽",
+   "grade": "초월",
+   "page": "돌격 소총",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "샤릉가",
+   "grade": "전설",
+   "page": "석궁",
+   "none": false,
+   "abilities": [
+    "연장 총열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "영광금귀신기노",
+   "grade": "전설",
+   "page": "석궁",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "템페스트",
+   "grade": "전설",
+   "page": "석궁",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "팬텀 볼트",
+   "grade": "전설",
+   "page": "석궁",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "혈색반월",
+   "grade": "초월",
+   "page": "석궁",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "혈색반월-진홍",
+   "grade": "초월",
+   "page": "석궁",
+   "none": false,
+   "abilities": [
+    "연장 총열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "혈색반월-새벽",
+   "grade": "초월",
+   "page": "석궁",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "게리온",
+   "grade": "전설",
+   "page": "쌍절곤",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "네온 체인",
+   "grade": "전설",
+   "page": "쌍절곤",
+   "none": false,
+   "abilities": [
+    "블래스터 탄환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비익련리",
+   "grade": "전설",
+   "page": "쌍절곤",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "케르베로스",
+   "grade": "전설",
+   "page": "쌍절곤",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "히드라",
+   "grade": "초월",
+   "page": "쌍절곤",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "히드라-진홍",
+   "grade": "초월",
+   "page": "쌍절곤",
+   "none": false,
+   "abilities": [
+    "블래스터 탄환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "히드라-새벽",
+   "grade": "초월",
+   "page": "쌍절곤",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "데드 아이",
+   "grade": "전설",
+   "page": "저격총",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "사사성광",
+   "grade": "전설",
+   "page": "저격총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "안드로메다",
+   "grade": "전설",
+   "page": "저격총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "인터벤션",
+   "grade": "전설",
+   "page": "저격총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "현자총통",
+   "grade": "전설",
+   "page": "저격총",
+   "none": false,
+   "abilities": [
+    "충전 - 철환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "위도우 메이커",
+   "grade": "초월",
+   "page": "저격총",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "위도우 메이커-진홍",
+   "grade": "초월",
+   "page": "저격총",
+   "none": false,
+   "abilities": [
+    "충전 - 철환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "위도우 메이커-새벽",
+   "grade": "초월",
+   "page": "저격총",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "별 사냥꾼",
+   "grade": "전설",
+   "page": "창",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "애각창",
+   "grade": "전설",
+   "page": "창",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "코스믹 바이던트",
+   "grade": "전설",
+   "page": "창",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "화첨창",
+   "grade": "전설",
+   "page": "창",
+   "none": false,
+   "abilities": [
+    "발화"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "롱기누스의 창",
+   "grade": "초월",
+   "page": "창",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "롱기누스의 창-진홍",
+   "grade": "초월",
+   "page": "창",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "롱기누스의 창-새벽",
+   "grade": "초월",
+   "page": "창",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "온 에어",
+   "grade": "전설",
+   "page": "카메라",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "울트라비전",
+   "grade": "전설",
+   "page": "카메라",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "카메라 캐논",
+   "grade": "전설",
+   "page": "카메라",
+   "none": false,
+   "abilities": [
+    "블래스터 탄환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "트리플 포커스",
+   "grade": "전설",
+   "page": "카메라",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비전 플렉스",
+   "grade": "초월",
+   "page": "카메라",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비전 플렉스-진홍",
+   "grade": "초월",
+   "page": "카메라",
+   "none": false,
+   "abilities": [
+    "블래스터 탄환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비전 플렉스-새벽",
+   "grade": "초월",
+   "page": "카메라",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아르기로톡소스",
+   "grade": "전설",
+   "page": "활",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아르테미스",
+   "grade": "전설",
+   "page": "활",
+   "none": false,
+   "abilities": [
+    "저주"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "이글 아이",
+   "grade": "전설",
+   "page": "활",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "적궁백시",
+   "grade": "전설",
+   "page": "활",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "페일노트",
+   "grade": "초월",
+   "page": "활",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "페일노트-진홍",
+   "grade": "초월",
+   "page": "활",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "페일노트-새벽",
+   "grade": "초월",
+   "page": "활",
+   "none": false,
+   "abilities": [
+    "저주"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "데스애더퀸-MT",
+   "grade": "전설",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "의념",
+    "독사의 맹독"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "데스애더퀸-FC",
+   "grade": "전설",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "의념",
+    "독사의 맹독"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "블랙맘바킹-TL",
+   "grade": "전설",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "불꽃 결계"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "블랙맘바킹-FC",
+   "grade": "전설",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "불꽃 결계"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "슈퍼사이드와인더-ML",
+   "grade": "전설",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음",
+    "VF제어 강화"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "슈퍼사이드와인더-FC",
+   "grade": "전설",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음",
+    "VF제어 강화"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "데스애더퀸-VBS",
+   "grade": "초월",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "의념",
+    "독사의 맹독"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "블랙맘바킹-VBS",
+   "grade": "초월",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "불꽃 결계"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "슈퍼사이드와인더-VBS",
+   "grade": "초월",
+   "page": "VF의수",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음",
+    "VF제어 강화"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "길리 슈트",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "예열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "불꽃 드레스",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "불꽃 결계"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "제너레이터",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "풀 가동"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "타이탄 아머",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "전자기 충격"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "팬텀 자켓",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "예열 - 격앙"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "핏빛 망토",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "부패"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "고스트",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "포착",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "반역의 의지",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "반복 기동"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "배틀 슈트",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "간격"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "선녀강림",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "예열 - 강화"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "슈팅스타 자켓",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "자상"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "카바나",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "레이싱 슈트",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "현란함"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미스릴 갑옷",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "예열 - 인내"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미스릴 크롭",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "가드 펀치"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "진은 드레스",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "응집"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "현자의 로브",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "각성"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "가디언 슈트",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "선봉장"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "레버넌트",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "돌풍"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "서리바람 흉갑",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "돌풍 - 한기"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "스펙터",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "돌풍 - 결집"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아오자이",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "유예"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "엘프 드레스",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "격려"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "오메르타",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "반항"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "유령 신부의 드레스",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "쇠약의 안개"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "이단심판관",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "차원 균열"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "쿠튀리에",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "예열 - 증강"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "택티컬 아머",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "선고"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "화령장",
+   "grade": "전설",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "초집중"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "버건디 47",
+   "grade": "초월",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "세컨드 윈드 - 핏빛 계약",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "붉은 별빛",
+   "grade": "초월",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "예열",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "비키니",
+   "grade": "초월",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "명경지수",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "퀸 오브 하트",
+   "grade": "초월",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "응집",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "흑염룡의 갑주",
+   "grade": "초월",
+   "page": "옷",
+   "none": false,
+   "abilities": [
+    "겁화의 심장",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "살라딘의 화살통",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "열정 - 환희"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "서슬가시 체인",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "스카디의 팔찌",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "월왕구천",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "간극"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "클라다 반지",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "유대"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "토템",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "파쇄타"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "하트 온 파이어",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "불꽃 결계"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "호루스의 눈",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "가시지네 견갑",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "리플렉션"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "달빛 펜던트",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "현란함"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "샤를마뉴의 방패",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "묵직함",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아흐라만의 손길",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "깎아내기",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "요명월",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "달인"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "큐브 워치",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "타임 엣지"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "해적의 증표",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "금화 주머니"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미스릴 방패",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "신속"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미스릴 완장",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미스릴 퀴버",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "징벌 - 추적"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "오르비스",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "마력 씨앗"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "요술램프",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "임세티",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "틴달로스의 군주",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "레이더",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "포톤 런처"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미니어쳐 솔라 시스템",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "세컨드 윈드 - 거인"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "별 조각",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "에메랄드 타블렛",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "과부하"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "오토-암즈",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "용의 비늘",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "운명의 주사위",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "텔루리안 타임피스",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "열정 - 순환"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "파초선",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "신속"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "프시케의 칼날",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "뇌명 집행"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "헬릭스",
+   "grade": "전설",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "분쇄"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "네크로노미콘",
+   "grade": "초월",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "노바 실드",
+   "grade": "초월",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "깎아내기",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "파프니르",
+   "grade": "초월",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "파프니르의 비늘",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "프로미넌스",
+   "grade": "초월",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "불꽃 결계",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "혈사조",
+   "grade": "초월",
+   "page": "팔·장식",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "글레이셜 슈즈",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "알렉산드로스",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "와일드 워커",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "갤럭시 스텝",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "레이싱 부츠",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미라지 워커",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "연마"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "블레이드 부츠",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아이언 메이든",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "EOD 부츠",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "격동"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "미스릴 부츠",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "후속타"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "스페이스 부츠",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아이보리 스텝",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "기민한 대처"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "칼날 다리",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "킬힐",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "택티컬 슈즈",
+   "grade": "전설",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "순풍"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "헤르메스의 부츠",
+   "grade": "전설",
+   "page": "다리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 요약"
+  },
+  {
+   "name": "로즈 스텝",
+   "grade": "초월",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "각성",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "분홍신",
+   "grade": "초월",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "재생의 일격",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "엘디안 부츠",
+   "grade": "초월",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "탭루트",
+   "grade": "초월",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "픽시 부츠",
+   "grade": "초월",
+   "page": "다리",
+   "none": false,
+   "abilities": [
+    "순풍",
+    "치유 감소"
+   ],
+   "from": "위키 요약"
+  },
+  {
+   "name": "아이언 피스트",
+   "grade": "전설",
+   "page": "글러브",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "주작자문",
+   "grade": "전설",
+   "page": "글러브",
+   "none": false,
+   "abilities": [
+    "발화"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "천잠장갑",
+   "grade": "전설",
+   "page": "글러브",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "프로스트팽",
+   "grade": "전설",
+   "page": "글러브",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "블러디 핸즈",
+   "grade": "초월",
+   "page": "글러브",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "블러디 핸즈-진홍",
+   "grade": "초월",
+   "page": "글러브",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "블러디 핸즈-새벽",
+   "grade": "초월",
+   "page": "글러브",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "낙원의 낫",
+   "grade": "전설",
+   "page": "도끼",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "네플리온",
+   "grade": "전설",
+   "page": "도끼",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "반고부",
+   "grade": "전설",
+   "page": "도끼",
+   "none": false,
+   "abilities": [
+    "크리티컬 블로우"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "저거너트",
+   "grade": "전설",
+   "page": "도끼",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "진홍빛 낫",
+   "grade": "초월",
+   "page": "도끼",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "진홍빛 낫-진홍",
+   "grade": "초월",
+   "page": "도끼",
+   "none": false,
+   "abilities": [
+    "크리티컬 블로우"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "진홍빛 낫-새벽",
+   "grade": "초월",
+   "page": "도끼",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "기어 헬릭스",
+   "grade": "전설",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "달인"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "미스틸테인",
+   "grade": "전설",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "아르고스의 눈",
+   "grade": "전설",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "유성검",
+   "grade": "전설",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "주와이외즈",
+   "grade": "전설",
+   "page": "레이피어",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "필드 쏜",
+   "grade": "전설",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "신속 - 산들바람"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "노스페라투",
+   "grade": "초월",
+   "page": "레이피어",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "노스페라투-진홍",
+   "grade": "초월",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "노스페라투-새벽",
+   "grade": "초월",
+   "page": "레이피어",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "개밥바라기",
+   "grade": "전설",
+   "page": "망치",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "둠스데이",
+   "grade": "전설",
+   "page": "망치",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "레비아탄",
+   "grade": "전설",
+   "page": "망치",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "뿅망치",
+   "grade": "전설",
+   "page": "망치",
+   "none": false,
+   "abilities": [
+    "크리티컬 블로우"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "피스브링어",
+   "grade": "초월",
+   "page": "망치",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "피스브링어-진홍",
+   "grade": "초월",
+   "page": "망치",
+   "none": false,
+   "abilities": [
+    "크리티컬 블로우"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "피스브링어-새벽",
+   "grade": "초월",
+   "page": "망치",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "드워프의 투구",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "리플렉션"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "블래스터 헬멧",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "블래스터 탄환"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "스파크 실드",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "예언자의 터번",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "반복 기동",
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "월계관",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "전술 고글",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "택티컬 바이저",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "전자기 충격"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "빛의 증표",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "우주 비행사의 헬멧",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "부패"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "인사이트",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "달인"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "커맨더 헤드셋",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "타겟팅 포드"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "쿤달라",
+   "grade": "전설",
+   "page": "머리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "캡틴 햇",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "파쇄타"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "황야의 별",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "유도 바늘",
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "검은 죽음",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "명중"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "다비드 헤드폰",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "레이싱 헬멧",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "포톤 런처"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "미스릴 투구",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "백야의 관",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "죽음을 위한 기도"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "사이버 스토커",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "테이저 건"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "성기사의 투구",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "수호자 프로토콜"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "천룡잠",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "분쇄"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "쿼드 아이",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "연장 총열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "트와일라잇",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "테이저 건 - 도약"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "검은 베일",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "광휘"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "레가투스",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "개시"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "바니햇",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "보호 프로토콜"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "앙 가르드",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "예열 - 증강"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "야생의 허기",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "포식"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "오니 가면",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "두 개의 가면"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "제왕의 투구",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "연격"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "천사의 고리",
+   "grade": "전설",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "페르소나",
+   "grade": "전설",
+   "page": "머리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "발할라의 투구",
+   "grade": "초월",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "파쇄타",
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "변검",
+   "grade": "초월",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "아이실드",
+   "grade": "초월",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "현란함",
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "페더폴",
+   "grade": "초월",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "연장 총열",
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "핏빛 왕관",
+   "grade": "초월",
+   "page": "머리",
+   "none": false,
+   "abilities": [
+    "개시",
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "천상의 메아리",
+   "grade": "전설",
+   "page": "머리",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문",
+   "note": "실험체 전용 아이템"
+  },
+  {
+   "name": "롤리팝",
+   "grade": "전설",
+   "page": "방망이",
+   "none": false,
+   "abilities": [
+    "신속 - 산들바람"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "마법봉",
+   "grade": "전설",
+   "page": "방망이",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "시체매",
+   "grade": "전설",
+   "page": "방망이",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "여의봉",
+   "grade": "전설",
+   "page": "방망이",
+   "none": false,
+   "abilities": [
+    "크리티컬 블로우"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "터럭손 방망이",
+   "grade": "전설",
+   "page": "방망이",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "로드 오브 하트",
+   "grade": "초월",
+   "page": "방망이",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "로드 오브 하트-진홍",
+   "grade": "초월",
+   "page": "방망이",
+   "none": false,
+   "abilities": [
+    "크리티컬 블로우"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "로드 오브 하트-새벽",
+   "grade": "초월",
+   "page": "방망이",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "더 문",
+   "grade": "전설",
+   "page": "아르카나",
+   "none": false,
+   "abilities": [
+    "저주"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "더 썬",
+   "grade": "전설",
+   "page": "아르카나",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "더 행맨",
+   "grade": "전설",
+   "page": "아르카나",
+   "none": false,
+   "abilities": [
+    "역병 나비"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "여제",
+   "grade": "전설",
+   "page": "아르카나",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "더 데스",
+   "grade": "초월",
+   "page": "아르카나",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "더 데스-진홍",
+   "grade": "초월",
+   "page": "아르카나",
+   "none": false,
+   "abilities": [
+    "저주"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "더 데스-새벽",
+   "grade": "초월",
+   "page": "아르카나",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "건곤권",
+   "grade": "전설",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "의념"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "만천화우",
+   "grade": "전설",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "만개"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "빙백은침",
+   "grade": "전설",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "생사부",
+   "grade": "전설",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "저주"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "수다르사나",
+   "grade": "전설",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "흑련비표",
+   "grade": "초월",
+   "page": "암기",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "흑련비표-진홍",
+   "grade": "초월",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "흑련비표-새벽",
+   "grade": "초월",
+   "page": "암기",
+   "none": false,
+   "abilities": [
+    "저주"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "레바테인",
+   "grade": "전설",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "발화"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "빛의 검",
+   "grade": "전설",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "알마스",
+   "grade": "전설",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "이퀄리브리엄",
+   "grade": "전설",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "하데스 엣지",
+   "grade": "전설",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "영혼 수확"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "다인슬라이프",
+   "grade": "초월",
+   "page": "양손검",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "다인슬라이프-진홍",
+   "grade": "초월",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "다인슬라이프-새벽",
+   "grade": "초월",
+   "page": "양손검",
+   "none": false,
+   "abilities": [
+    "영혼 수확"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "사복검",
+   "grade": "전설",
+   "page": "채찍",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "우라누스",
+   "grade": "전설",
+   "page": "채찍",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "운명의 고리",
+   "grade": "전설",
+   "page": "채찍",
+   "none": false,
+   "abilities": [
+    "신속 - 산들바람"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "혈화구절편",
+   "grade": "초월",
+   "page": "채찍",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "혈화구절편-진홍",
+   "grade": "초월",
+   "page": "채찍",
+   "none": false,
+   "abilities": [
+    "신속 - 산들바람"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "혈화구절편-새벽",
+   "grade": "초월",
+   "page": "채찍",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "만년한파",
+   "grade": "전설",
+   "page": "톤파",
+   "none": false,
+   "abilities": [
+    "한파"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "맨티스 톤파",
+   "grade": "전설",
+   "page": "톤파",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "윈드러너",
+   "grade": "전설",
+   "page": "톤파",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "흑요석 짓테",
+   "grade": "전설",
+   "page": "톤파",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "칼날 톤파",
+   "grade": "초월",
+   "page": "톤파",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "칼날 톤파-진홍",
+   "grade": "초월",
+   "page": "톤파",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "칼날 톤파-새벽",
+   "grade": "초월",
+   "page": "톤파",
+   "none": false,
+   "abilities": [
+    "징벌"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "아스트라페",
+   "grade": "전설",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "영혼 수확"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "안티오크의 수류탄",
+   "grade": "전설",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "블래스터 탄환"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "여의주",
+   "grade": "전설",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "파이어 볼",
+   "grade": "전설",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "충전 - 섬광"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "프리즘 볼",
+   "grade": "전설",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "체이서",
+   "grade": "초월",
+   "page": "투척",
+   "none": true,
+   "abilities": [],
+   "from": "위키 본문"
+  },
+  {
+   "name": "체이서-진홍",
+   "grade": "초월",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "열정"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "체이서-새벽",
+   "grade": "초월",
+   "page": "투척",
+   "none": false,
+   "abilities": [
+    "영혼 수확"
+   ],
+   "from": "위키 본문"
+  },
+  {
+   "name": "자웅일대검",
+   "grade": "전설",
+   "page": "쌍검",
+   "none": false,
+   "abilities": [
+    "치유 감소"
+   ],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "로이거 차르",
+   "grade": "전설",
+   "page": "쌍검",
+   "none": false,
+   "abilities": [
+    "가벼운 발걸음"
+   ],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "간장과 막야",
+   "grade": "전설",
+   "page": "쌍검",
+   "none": false,
+   "abilities": [
+    "현란함"
+   ],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "타나토스",
+   "grade": "전설",
+   "page": "쌍검",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "죽음의 발걸음",
+   "grade": "전설",
+   "page": "쌍검",
+   "none": true,
+   "abilities": [],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "환영도",
+   "grade": "초월",
+   "page": "쌍검",
+   "none": true,
+   "abilities": [],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "환영도-진홍",
+   "grade": "초월",
+   "page": "쌍검",
+   "none": false,
+   "abilities": [
+    "현란함"
+   ],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "환영도-새벽",
+   "grade": "초월",
+   "page": "쌍검",
+   "none": false,
+   "abilities": [
+    "파열"
+   ],
+   "from": "사용자 확인"
+  },
+  {
+   "name": "성법의",
+   "grade": "전설",
+   "page": "옷",
+   "none": true,
+   "abilities": [],
+   "from": "사용자 확인"
+  }
+ ]
+}
