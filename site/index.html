@@ -117,6 +117,12 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .stepper button.on .stepno{background:var(--accent)}
 .stepper small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 .spage{min-height:240px}
+.wlist{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:300px;overflow:auto;padding:1px}
+.wbtn{display:block;width:100%;text-align:left;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:12.5px;line-height:1.35;cursor:pointer}
+.wbtn:hover{border-color:#c8ccd2;background:#fff}
+.wbtn small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbtn.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.wbtn.auto{grid-column:1/-1}
 .spage input[type=text]{width:100%;margin-top:6px}
 .spage .sub{font-size:12.5px;margin:12px 0 2px}
 .stepnav{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;padding-top:12px;border-top:1px solid #f0f1f3}
@@ -220,15 +226,18 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
       <h2>조건</h2>
       <ol class="stepper" id="simStepper"></ol>
       <div class="spage" data-step="1">
-        <label class="stephead" for="simWtype"><span class="stepno">1</span>무기 종류</label>
+        <div class="stephead"><span class="stepno">1</span>무기</div>
+        <input id="simWeaponSearch" type="text" autocomplete="off" placeholder="무기 이름으로 찾기 (예: 주작자문, ㅈㅈㅈㅁ)" style="margin-top:0">
+        <label class="lbl sub" for="simWtype">무기 종류</label>
         <select id="simWtype" style="width:100%"></select>
-        <p class="desc" style="margin:10px 0 0">쓰려는 무기 종류를 골라요. 무기는 이 종류 안에서만 골라요.</p>
+        <span class="lbl sub">무기 고르기 <span class="muted" style="font-weight:400">(고르지 않으면 이 종류 안에서 자동으로 추천해요)</span></span>
+        <div id="simWeaponList" class="wlist"></div>
       </div>
       <div class="spage" data-step="2" hidden>
-        <div class="stephead"><span class="stepno">2</span>필수 아이템 <span class="opt">선택 · 최대 4개, 부위가 달라야 해요</span></div>
+        <div class="stephead"><span class="stepno">2</span>필수 방어구 <span class="opt">선택 · 무기 포함 최대 4개</span></div>
         <div id="simFixedChips"></div>
-        <input id="simFixedInput" type="text" autocomplete="off" placeholder="아이템 이름 (예: 주작자문, ㅈㅈㅈㅁ)">
-        <p class="desc" style="margin:10px 0 0">꼭 넣고 싶은 아이템이 있으면 골라요. 없으면 그냥 다음으로 넘어가도 돼요.</p>
+        <input id="simFixedInput" type="text" autocomplete="off" placeholder="방어구 이름 (예: 팬텀 자켓, ㅍㅌㅈㅋ)">
+        <p class="desc" style="margin:10px 0 0">꼭 넣고 싶은 옷·머리·팔·다리 장비가 있으면 골라요. 없으면 그냥 다음으로 넘어가도 돼요.</p>
       </div>
       <div class="spage" data-step="3" hidden>
         <div class="stephead"><span class="stepno">3</span>원하는 스탯</div>
@@ -489,9 +498,10 @@ function renderStepper(){
   const box = document.getElementById('simStepper'); if(!box) return;
   const cur = Math.min(5, Math.max(1, sim.step || 1));
   const nAb = sim.req.length + sim.pref.length, nW = Object.values(sim.w).filter(Boolean).length;
+  const nArmor = sim.fixed.filter(c => { const it = itemByCode(c); return it && it.slot !== 'Weapon'; }).length;
   const steps = [
-    ['무기', WTYPE_KO[sim.wtype] || sim.wtype || '–'],
-    ['필수 아이템', sim.fixed.length ? sim.fixed.length + '개' : '없음'],
+    ['무기', (fixedWeapon() || {}).name || (WTYPE_KO[sim.wtype] || sim.wtype || '–') + ' · 자동'],
+    ['필수 방어구', nArmor ? nArmor + '개' : '없음'],
     ['스탯', nW ? nW + '개' : '미선택'],
     ['능력', nAb ? nAb + '개' : '없음'],
     ['세부 옵션', sim.grades.Mythic ? '초월 포함' : '기본'],
@@ -730,9 +740,31 @@ function renderSimPresets(){
 function chipList(arr, kind, label){
   return arr.map(v => `<span class="chipx ${kind === 'fixed' ? 'blue' : ''}">${esc(label(v))}<button type="button" data-del="${kind}" data-v="${esc(v)}" title="빼기">×</button></span>`).join('');
 }
+const itemByCode = c => (sim.items || []).find(i => i.code === c);
+const fixedWeapon = () => sim.fixed.map(itemByCode).find(it => it && it.slot === 'Weapon') || null;
+// weapons the user can pick: completed, allowed grade, not another mode's item
+const weaponPickable = it => it.slot === 'Weapon' && it.completed && sim.grades[it.grade] && !(sim.exclMode && it.mode);
+function renderWeaponList(){
+  const box = $('simWeaponList'); if(!box) return;
+  const cur = fixedWeapon();
+  const list = (sim.items || []).filter(it => weaponPickable(it) && it.wtype === sim.wtype)
+    .sort((a, b) => (a.grade === b.grade ? 0 : a.grade === 'Legend' ? -1 : 1) || a.name.localeCompare(b.name, 'ko'));
+  box.innerHTML = `<button type="button" class="wbtn auto ${cur ? '' : 'on'}" data-wcode=""><b>자동 추천</b><small>이 종류의 무기 중에서 조건에 가장 맞는 걸 골라요</small></button>`
+    + list.map(it => `<button type="button" class="wbtn ${cur && cur.code === it.code ? 'on' : ''}" data-wcode="${esc(it.code)}"><b class="g-${esc(it.grade)}">${esc(it.name)}</b><small>${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</small></button>`).join('')
+    + (list.length ? '' : '<p class="muted" style="grid-column:1/-1;margin:4px 0">고를 수 있는 무기가 아직 없어요.</p>');
+}
+function pickWeapon(code){
+  const it = code ? itemByCode(code) : null;
+  const armor = sim.fixed.filter(c => { const f = itemByCode(c); return !f || f.slot !== 'Weapon'; });
+  if(it && armor.length >= 4){ msg('simMsg', 'warn', '필수 아이템은 무기 포함 4개까지예요. 2단계에서 방어구를 하나 빼고 다시 골라주세요.'); return; }
+  if(it && it.wtype && it.wtype !== sim.wtype){ sim.wtype = it.wtype; $('simWtype').value = sim.wtype; }
+  sim.fixed = it ? [it.code, ...armor] : armor;
+  clearMsg('simMsg'); renderSimChips(); simSave();
+}
 function renderSimChips(){
   const byCode = new Map((sim.items || []).map(i => [i.code, i]));
-  $('simFixedChips').innerHTML = chipList(sim.fixed, 'fixed', c => { const it = byCode.get(c); return it ? `${slotKo(it.slot)} · ${it.name}` : `#${c}`; });
+  $('simFixedChips').innerHTML = chipList(sim.fixed.filter(c => { const it = byCode.get(c); return !it || it.slot !== 'Weapon'; }), 'fixed', c => { const it = byCode.get(c); return it ? `${slotKo(it.slot)} · ${it.name}` : `#${c}`; });
+  renderWeaponList();
   $('simReqChips').innerHTML = chipList(sim.req, 'req', v => v);
   $('simPrefChips').innerHTML = chipList(sim.pref, 'pref', v => v);
 }
@@ -771,8 +803,12 @@ function eligible(it, slotKey){
   if(sim.exclOnly && it.only && slotKey !== 'Weapon') return false;
   return true;
 }
+function weaponOptions(){
+  return (sim.items || []).filter(weaponPickable)
+    .map(it => mkOpt(it.name, { value: it.code, sub: `${WTYPE_KO[it.wtype] || it.wtype} · ${GRADE_KO[it.grade] || it.grade}${it.abilities.length ? ' · ' + it.abilities.join(', ') : ''}` }));
+}
 function fixedOptions(){
-  return (sim.items || []).filter(it => SLOTS.some(s => eligible(it, s.key)))
+  return (sim.items || []).filter(it => it.slot !== 'Weapon' && SLOTS.some(s => eligible(it, s.key)))
     .map(it => mkOpt(it.name, { value: it.code, sub: `${slotKo(it.slot)} · ${GRADE_KO[it.grade] || it.grade}${it.abilities.length ? ' · ' + it.abilities.join(', ') : ''}` }));
 }
 function abilityOptions(){
@@ -785,6 +821,8 @@ function abilityOptions(){
 }
 
 // ---- events ----
+attachAC($('simWeaponSearch'), weaponOptions, o => pickWeapon(o.value));
+$('simWeaponList').addEventListener('click', e => { const b = e.target.closest('button[data-wcode]'); if(b) pickWeapon(b.dataset.wcode); });
 attachAC($('simFixedInput'), fixedOptions, o => {
   const it = (sim.items || []).find(i => i.code === o.value); if(!it) return;
   if(sim.fixed.includes(it.code)) return;
@@ -834,8 +872,8 @@ $('simWtype').addEventListener('change', e => {
   sim.fixed = sim.fixed.filter(c => { const it = (sim.items || []).find(i => i.code === c); return !it || it.slot !== 'Weapon' || it.wtype === sim.wtype; });
   renderSimChips(); simSave();
 });
-$('simGLegend').addEventListener('change', e => { sim.grades.Legend = e.target.checked; simSave(); });
-$('simGMythic').addEventListener('change', e => { sim.grades.Mythic = e.target.checked; simSave(); });
+$('simGLegend').addEventListener('change', e => { sim.grades.Legend = e.target.checked; renderWeaponList(); simSave(); });
+$('simGMythic').addEventListener('change', e => { sim.grades.Mythic = e.target.checked; renderWeaponList(); simSave(); });
 $('simLevel').addEventListener('change', e => { sim.level = Math.min(20, Math.max(1, Number(e.target.value) || 20)); e.target.value = sim.level; simSave(); });
 $('simCostCap').addEventListener('change', e => { const v = Number(e.target.value); sim.costCap = v > 0 ? v : 0; simSave(); });
 function renderSimPrices(){
@@ -848,7 +886,7 @@ $('simPrices').addEventListener('change', e => {
   simSave(); renderSimStatus();
 });
 $('simPricesReset').addEventListener('click', () => { sim.prices = { ...DEFAULT_PRICES }; sim.pricesCustom = false; simSave(); renderSimPrices(); renderSimStatus(); });
-$('simExclMode').addEventListener('change', e => { sim.exclMode = e.target.checked; simSave(); });
+$('simExclMode').addEventListener('change', e => { sim.exclMode = e.target.checked; renderWeaponList(); simSave(); });
 $('simExclOnly').addEventListener('change', e => { sim.exclOnly = e.target.checked; simSave(); });
 $('simPrecise').addEventListener('change', e => { sim.precise = e.target.checked; simSave(); });
 $('simRun').addEventListener('click', simRun);
