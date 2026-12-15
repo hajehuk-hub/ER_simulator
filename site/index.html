@@ -87,18 +87,23 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .fld{margin:14px 0}
 .lbl{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
 .fld input[type=text],.fld input:not([type]){width:100%;margin-top:6px}
-.statrow{display:grid;grid-template-columns:1fr auto 74px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #f0f1f3;font-size:13px}
+.statrow{display:grid;grid-template-columns:1fr auto 66px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #f0f1f3;font-size:13px}
 .weight{display:flex}
 .weight button{padding:3px 9px;font-size:12px;border-radius:0;margin-left:-1px}
 .weight button:first-child{border-radius:6px 0 0 6px}
 .weight button:last-child{border-radius:0 6px 6px 0}
 .weight button.on{background:var(--accent);color:#fff;border-color:var(--accent);position:relative}
 .weight button[data-w="0"].on{background:#e9ecef;color:#495057;border-color:#ced4da}
-.statrow input{width:74px;padding:4px 6px;font-size:12.5px}
+.weight button[data-w="4"]{color:#c92a2a}
+.weight button[data-w="4"].on{background:var(--err);border-color:var(--err);color:#fff}
+.statrow input{width:66px;padding:4px 6px;font-size:12.5px}
 .linkbtn{border:none;background:none;color:#2848a8;padding:4px 0;font-size:12.5px}
 .linkbtn:hover{background:none;text-decoration:underline}
 .optgrid{display:grid;gap:8px;margin-top:8px;font-size:13px}
 .optgrid input[type=number]{width:80px;margin-left:6px;padding:4px 6px}
+.mattbl{display:grid;grid-template-columns:auto 84px 70px;gap:4px 8px;align-items:center;margin-top:4px;font-size:12.5px}
+.mattbl .h{color:var(--muted);font-size:11.5px}
+.mattbl input[type=number]{width:100%;margin:0}
 .combo{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:#fff}
 .combo:hover{border-color:#c8ccd2}
 .combo.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -262,7 +267,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
       <div class="spage" data-step="3" hidden>
         <div class="stephead"><span class="stepno">3</span>원하는 스탯</div>
         <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:2px"><span class="muted" style="font-size:12px">빠르게 채우기</span><span class="row" id="simPresets" style="gap:4px;flex-wrap:wrap"></span></div>
-        <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요.</p>
+        <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요. <b style="color:var(--err)">✕</b>는 필요 없는 스탯이라, 그 스탯이 많이 붙은 아이템을 피해요.</p>
         <div id="simStats"></div>
         <div class="row" style="justify-content:space-between">
           <button type="button" id="simMoreStats" class="linkbtn">스탯 더 보기</button>
@@ -287,9 +292,11 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
           <label>캐릭터 레벨 (레벨당 오르는 스탯 계산용)<input id="simLevel" type="number" min="1" max="20"></label>
           <label>총 크레딧 상한 (비우면 제한 없음)<input id="simCostCap" type="number" min="0" step="10" placeholder="없음"></label>
           <label>치명타 확률 상한 % <span class="muted">(넘는 만큼은 점수에 안 넣어요. 특성 등으로 치명타가 따로 붙으면 그만큼 낮춰요)</span><input id="simCritCap" type="number" min="1" max="100" step="5"></label>
-          <div><span class="lbl">재료 가격 (크레딧, 0이나 빈칸이면 계산에서 빼요)</span>
-            <div id="simPrices" class="row" style="gap:4px 14px;flex-wrap:wrap;margin-top:4px"></div>
-            <button type="button" id="simPricesReset" style="margin-top:6px;font-size:12px;padding:3px 8px">기본 가격으로 되돌리기</button></div>
+          <label>역할 엄격도 <span class="muted">(고른 스탯과 상관없는 스탯에 성능을 많이 쓴 아이템을 얼마나 깎을지)</span>
+            <select id="simStrict" style="margin-left:6px"><option value="off">끔</option><option value="low">약</option><option value="mid">중 (기본)</option><option value="high">강</option></select></label>
+          <div><span class="lbl">전설 재료 <span class="muted" style="font-weight:400">(가격은 크레딧 · 최대 개수는 조합 전체 기준, 빈칸이면 제한 없음)</span></span>
+            <div id="simPrices" class="mattbl"></div>
+            <button type="button" id="simPricesReset" style="margin-top:6px;font-size:12px;padding:3px 8px">기본값으로 되돌리기</button></div>
           <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simExclMode" style="margin-top:3px;flex:none"><span>다른 모드 전용으로 보이는 아이템 빼기</span></label>
           <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simExclOnly" style="margin-top:3px;flex:none"><span>특정 실험체 전용 방어구 빼기</span></label>
           <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simPrecise" style="margin-top:3px;flex:none"><span>정밀 탐색 (모든 조합을 다 계산해요. 끄면 부위별 유력 후보만 계산해서 더 빨라요)</span></label>
@@ -475,7 +482,7 @@ const SDEF = [
   { k:'uniqueCooldownLimit', ko:'최대 쿨다운 감소 증가', pct:1 },
 ];
 const isUnique = k => k.startsWith('unique');
-const LV = [0, 1, 2, 4], LV_LABEL = ['–', '약', '중', '강'];
+const LV = [0, 1, 2, 4, -1], LV_LABEL = ['–', '약', '중', '강', '✕'];   // ✕ (-1): avoid items that carry this stat
 const PRESETS = {
   '평타 딜러': { attackPower:4, attackSpeedRatio:4, criticalStrikeChance:2, criticalStrikeDamage:2, penetrationDefenseRatio:2, lifeSteal:1 },
   '스킬 딜러': { skillAmp:4, cooldownReduction:4, penetrationDefenseRatio:2, skillAmpRatio:2 },
@@ -487,11 +494,14 @@ const CRIT_KEY = 'criticalStrikeChance';
 const SIM_KEY = 'er_sim_settings';
 // Shop prices of materials, in credits (main mode). Matched to items by Korean name, spaces ignored.
 let DEFAULT_PRICES = { '생명의 나무':200, '운석':200, '미스릴':250, '포스 코어':350, 'VF 혈액 샘플':500 };
+// how many of each legendary material one build may use (whole build, 0 = no limit)
+const DEFAULT_MATCAPS = { '생명의 나무':3, '운석':3, '미스릴':3, '포스 코어':3, 'VF 혈액 샘플':3 };   // same default for every material; change per material in the options
+const STRICT = { off:0, low:0.25, mid:0.5, high:1 };
 const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'step', 'items', 'defs', 'ratio', 'stats'];
 
 const sim = {
   wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{}, min:{}, req:[], pref:[],
-  level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, prices:null,
+  level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, strict:'mid', prices:null, matCaps:null,
   results:[], ctx:null, sel:0, running:false, items:null, defs:[], ratio:{},
 };
 try{
@@ -506,6 +516,8 @@ try{
 if(sim.pricesCustom === undefined) sim.pricesCustom = !!(sim.prices && typeof sim.prices === 'object' && JSON.stringify(sim.prices) !== JSON.stringify(DEFAULT_PRICES));
 function applyDefaultPrices(){ if(!sim.pricesCustom || !sim.prices || typeof sim.prices !== 'object') sim.prices = { ...DEFAULT_PRICES }; }
 applyDefaultPrices();
+if(!sim.matCaps || typeof sim.matCaps !== 'object') sim.matCaps = { ...DEFAULT_MATCAPS };
+if(!(sim.strict in STRICT)) sim.strict = 'mid';
 function simSave(){
   try{
     const o = { v: 2 };
@@ -519,7 +531,7 @@ function simSave(){
 function renderStepper(){
   const box = document.getElementById('simStepper'); if(!box) return;
   const cur = Math.min(5, Math.max(1, sim.step || 1));
-  const nAb = sim.req.length + sim.pref.length, nW = Object.values(sim.w).filter(Boolean).length;
+  const nAb = sim.req.length + sim.pref.length, nW = Object.values(sim.w).filter(v => v > 0).length;
   const nArmor = sim.fixed.filter(c => { const it = itemByCode(c); return it && it.slot !== 'Weapon'; }).length;
   const steps = [
     ['무기', (fixedWeapon() || {}).name || (WTYPE_KO[sim.wtype] || sim.wtype || '–') + ' · 자동'],
@@ -597,6 +609,31 @@ function costOf(code, byCode, prices, memo, depth = 0){
   }
   memo.set(key, c);
   return c;
+}
+// legendary materials with a per-build limit, matched to item codes by Korean name
+function materialIndex(){
+  const labels = Object.keys(sim.matCaps || {}).filter(n => Number(sim.matCaps[n]) > 0);
+  const want = new Map(labels.map((n, i) => [normName(n), i]));
+  const byCode = new Map();
+  if(want.size) for(const [code, e] of rowsByCode()){
+    const nm = nameFor(code, e.tn), i = nm ? want.get(normName(nm)) : undefined;
+    if(i !== undefined) byCode.set(code, i);
+  }
+  return { labels, caps: labels.map(n => Number(sim.matCaps[n])), byCode };
+}
+// how many of each limited material an item's whole recipe uses
+function matVec(code, byCode, mi, memo, depth = 0){
+  const key = String(code); if(memo.has(key)) return memo.get(key);
+  const out = new Int16Array(mi.labels.length), idx = mi.byCode.get(key);
+  if(idx !== undefined) out[idx] = 1;
+  else if(depth < 9){
+    const e = byCode.get(key);
+    if(e) for(const k of [e.row.makeMaterial1, e.row.makeMaterial2]) if(k && Number(k) > 0){
+      const v = matVec(k, byCode, mi, memo, depth + 1);
+      for(let i = 0; i < out.length; i++) out[i] += v[i];
+    }
+  }
+  memo.set(key, out); return out;
 }
 function computeDefs(items){
   const rel = items.filter(i => i.completed && /^(Legend|Mythic|Epic)$/.test(i.grade));
@@ -797,6 +834,7 @@ function renderSimInputs(){
   $('simLevel').value = sim.level;
   $('simCostCap').value = sim.costCap > 0 ? sim.costCap : '';
   $('simCritCap').value = sim.critCap > 0 ? sim.critCap : 100;
+  $('simStrict').value = sim.strict;
   renderSimPrices();
   $('simExclMode').checked = !!sim.exclMode;
   $('simExclOnly').checked = !!sim.exclOnly;
@@ -900,17 +938,22 @@ $('simGLegend').addEventListener('change', e => { sim.grades.Legend = e.target.c
 $('simGMythic').addEventListener('change', e => { sim.grades.Mythic = e.target.checked; renderWeaponList(); simSave(); });
 $('simLevel').addEventListener('change', e => { sim.level = Math.min(20, Math.max(1, Number(e.target.value) || 20)); e.target.value = sim.level; simSave(); });
 $('simCostCap').addEventListener('change', e => { const v = Number(e.target.value); sim.costCap = v > 0 ? v : 0; simSave(); });
+$('simStrict').addEventListener('change', e => { sim.strict = e.target.value in STRICT ? e.target.value : 'mid'; simSave(); });
 $('simCritCap').addEventListener('change', e => { const v = Math.round(Number(e.target.value)); sim.critCap = v >= 1 && v <= 100 ? v : 100; e.target.value = sim.critCap; simSave(); });
 function renderSimPrices(){
-  const names = [...new Set([...Object.keys(DEFAULT_PRICES), ...Object.keys(sim.prices || {})])];
-  $('simPrices').innerHTML = names.map(n => `<label>${esc(n)}<input type="number" min="0" step="10" data-price="${esc(n)}" value="${Number(sim.prices[n]) > 0 ? Number(sim.prices[n]) : ''}" placeholder="0"></label>`).join('');
+  const names = [...new Set([...Object.keys(DEFAULT_PRICES), ...Object.keys(sim.prices || {}), ...Object.keys(DEFAULT_MATCAPS), ...Object.keys(sim.matCaps || {})])];
+  const num = v => Number(v) > 0 ? Number(v) : '';
+  $('simPrices').innerHTML = '<span class="h">재료</span><span class="h">가격</span><span class="h">최대 개수</span>'
+    + names.map(n => `<span>${esc(n)}</span><input type="number" min="0" step="10" data-price="${esc(n)}" value="${num(sim.prices[n])}" placeholder="0" aria-label="${esc(n)} 가격"><input type="number" min="0" step="1" data-cap="${esc(n)}" value="${num(sim.matCaps[n])}" placeholder="없음" aria-label="${esc(n)} 최대 개수">`).join('');
 }
 $('simPrices').addEventListener('change', e => {
+  const c = e.target.dataset && e.target.dataset.cap;
+  if(c){ const v = Math.floor(Number(e.target.value)); sim.matCaps[c] = v > 0 ? v : 0; simSave(); return; }
   const n = e.target.dataset && e.target.dataset.price; if(!n) return;
   const v = Number(e.target.value); sim.prices[n] = v > 0 ? v : 0; sim.pricesCustom = true;
   simSave(); renderSimStatus();
 });
-$('simPricesReset').addEventListener('click', () => { sim.prices = { ...DEFAULT_PRICES }; sim.pricesCustom = false; simSave(); renderSimPrices(); renderSimStatus(); });
+$('simPricesReset').addEventListener('click', () => { sim.prices = { ...DEFAULT_PRICES }; sim.pricesCustom = false; sim.matCaps = { ...DEFAULT_MATCAPS }; simSave(); renderSimPrices(); renderSimStatus(); });
 $('simExclMode').addEventListener('change', e => { sim.exclMode = e.target.checked; renderWeaponList(); simSave(); });
 $('simExclOnly').addEventListener('change', e => { sim.exclOnly = e.target.checked; simSave(); });
 $('simPrecise').addEventListener('change', e => { sim.precise = e.target.checked; simSave(); });
@@ -923,7 +966,8 @@ async function simRun(){
   if(!items || (!PUBLIC && !state.l10n)){ msg('simMsg', 'warn', PUBLIC ? '게임 데이터를 아직 불러오지 못했어요. 잠시 뒤에 다시 눌러주세요.' : '데이터가 아직 준비되지 않았어요. 맨 위의 상태 표시를 확인해주세요.'); return; }
   if(!sim.grades.Legend && !sim.grades.Mythic){ msg('simMsg', 'warn', '등급을 하나 이상 골라주세요.'); return; }
 
-  const cands = SLOTS.map(s => items.filter(it => eligible(it, s.key)));
+  const pools = SLOTS.map(s => items.filter(it => eligible(it, s.key)));
+  const cands = pools.slice();
   for(const c of sim.fixed){
     const f = items.find(i => i.code === c); if(!f) continue;
     const si = SLOTS.findIndex(s => s.key === f.slot); if(si < 0) continue;
@@ -935,7 +979,8 @@ async function simRun(){
 
   const defs = sim.defs, S = defs.length, level = sim.level;
   const uniq = defs.map(d => isUnique(d.k));
-  const w = defs.map(d => sim.w[d.k] || 0);
+  const w = defs.map(d => Math.max(0, sim.w[d.k] || 0));
+  const xs = defs.map(d => (sim.w[d.k] || 0) < 0);            // ✕: stats to avoid
   const mins = defs.map(d => { const m = sim.min[d.k]; if(!(m > 0)) return 0; return sim.ratio[d.k] ? m / 100 : m; });
   // crit chance past 100% does nothing: count it only up to the cap (default 100%, lower it for crit from other sources)
   const critCap = sim.critCap > 0 ? Math.min(100, sim.critCap) : 100;
@@ -950,6 +995,30 @@ async function simRun(){
   const cost = cands.map(list => list.map(it => costOf(it.code, byCodeAll, prices, costMemo)));
   const costCap = sim.costCap > 0 && prices.size ? sim.costCap : 0;
   const cacc = new Float64Array(6);
+
+  // role fit: share of an item's stats that go to what the user asked for.
+  // each stat is measured against the best item of that slot, so different stats are comparable.
+  const strict = STRICT[sim.strict] != null ? STRICT[sim.strict] : 0.5;
+  const wSlot = w.reduce((a, x) => a + x, 0) / 5;               // one slot's share of a full score
+  const slotMax = pools.map(list => defs.map(d => { let m = 0; for(const it of list){ const v = itemVal(it, d, level); if(v > m) m = v; } return m; }));
+  const roleOf = (k, v) => {
+    let U = 0, O = 0, X = 0;
+    for(let i = 0; i < S; i++){
+      if(defs[i].info || !(v[i] > 0) || !(slotMax[k][i] > 0)) continue;
+      const n = Math.min(1, v[i] / slotMax[k][i]);
+      if(w[i] > 0) U += n; else if(xs[i]) X += n; else O += n;
+    }
+    const B = U + O + X;
+    return { fit: B > 0 ? U / B : 1, pen: B > 0 ? wSlot * (strict * O + 3 * X) / B : 0 };
+  };
+  const roles = cands.map((list, k) => list.map((_, j) => roleOf(k, vec[k][j])));
+  const rpen = roles.map(list => list.map(x => x.pen));
+  const racc = new Float64Array(6);
+  // legendary materials per build
+  const mi = materialIndex(), M = mi.labels.length, matMemo = new Map();
+  const mcnt = cands.map(list => list.map(it => matVec(it.code, byCodeAll, mi, matMemo)));
+  const macc = Array.from({ length: 6 }, () => new Int16Array(M));
+  const addM = (out, a, v) => { for(let i = 0; i < M; i++) out[i] = a[i] + v[i]; };
   const ref = defs.map((d, s) => {
     let r = 0;
     for(let k = 0; k < 5; k++){
@@ -970,7 +1039,7 @@ async function simRun(){
     const v = vec[k][j]; let s = 0;
     for(let i = 0; i < S; i++) if(w[i] && ref[i] > 0){ const x = v[i] > caps[i] ? caps[i] : v[i]; s += w[i] * (tf[i] ? tf[i](x) : x) / ref[i]; }
     const m = amask[k][j];
-    return s + 2 * popcnt(m & prefMask) + 3 * popcnt(m & reqMask);
+    return s - rpen[k][j] + 2 * popcnt(m & prefMask) + 3 * popcnt(m & reqMask);
   };
   let idx = cands.map(list => list.map((_, j) => j));
   if(!sim.precise){
@@ -1003,10 +1072,11 @@ async function simRun(){
     const m = mk[5], missing = popcnt(reqMask & ~m);
     pen += missing;
     if(costCap && cacc[5] > costCap) pen += (cacc[5] - costCap) / costCap;
-    sc += 2 * popcnt(m & prefMask);
+    for(let i = 0; i < M; i++) if(macc[5][i] > mi.caps[i]) pen += 0.3 * (macc[5][i] - mi.caps[i]);   // -3 per extra material: below a missing required ability (-10)
+    sc += 2 * popcnt(m & prefMask) - racc[5];
     const score = sc - 10 * pen;
     if(top.length < TOPN || score > worst){
-      top.push({ score, pen, missing, cost: cacc[5], pick: Array.from(pick) });
+      top.push({ score, pen, missing, cost: cacc[5], rpen: racc[5], mats: Array.from(macc[5]), pick: Array.from(pick) });
       top.sort((a, b) => b.score - a.score);
       if(top.length > TOPN) top.pop();
       worst = top[top.length - 1].score;
@@ -1015,15 +1085,15 @@ async function simRun(){
   let done = 0, last = performance.now();
   try{
     for(const a of idx[0]){
-      add(acc[1], acc[0], vec[0][a]); mk[1] = mk[0] | amask[0][a]; pick[0] = a; cacc[1] = cacc[0] + cost[0][a];
+      add(acc[1], acc[0], vec[0][a]); mk[1] = mk[0] | amask[0][a]; pick[0] = a; cacc[1] = cacc[0] + cost[0][a]; racc[1] = racc[0] + rpen[0][a]; addM(macc[1], macc[0], mcnt[0][a]);
       for(const b of idx[1]){
-        add(acc[2], acc[1], vec[1][b]); mk[2] = mk[1] | amask[1][b]; pick[1] = b; cacc[2] = cacc[1] + cost[1][b];
+        add(acc[2], acc[1], vec[1][b]); mk[2] = mk[1] | amask[1][b]; pick[1] = b; cacc[2] = cacc[1] + cost[1][b]; racc[2] = racc[1] + rpen[1][b]; addM(macc[2], macc[1], mcnt[1][b]);
         for(const c of idx[2]){
-          add(acc[3], acc[2], vec[2][c]); mk[3] = mk[2] | amask[2][c]; pick[2] = c; cacc[3] = cacc[2] + cost[2][c];
+          add(acc[3], acc[2], vec[2][c]); mk[3] = mk[2] | amask[2][c]; pick[2] = c; cacc[3] = cacc[2] + cost[2][c]; racc[3] = racc[2] + rpen[2][c]; addM(macc[3], macc[2], mcnt[2][c]);
           for(const d of idx[3]){
-            add(acc[4], acc[3], vec[3][d]); mk[4] = mk[3] | amask[3][d]; pick[3] = d; cacc[4] = cacc[3] + cost[3][d];
+            add(acc[4], acc[3], vec[3][d]); mk[4] = mk[3] | amask[3][d]; pick[3] = d; cacc[4] = cacc[3] + cost[3][d]; racc[4] = racc[3] + rpen[3][d]; addM(macc[4], macc[3], mcnt[3][d]);
             for(const e of idx[4]){
-              add(acc[5], acc[4], vec[4][e]); mk[5] = mk[4] | amask[4][e]; pick[4] = e; cacc[5] = cacc[4] + cost[4][e];
+              add(acc[5], acc[4], vec[4][e]); mk[5] = mk[4] | amask[4][e]; pick[4] = e; cacc[5] = cacc[4] + cost[4][e]; racc[5] = racc[4] + rpen[4][e]; addM(macc[5], macc[4], mcnt[4][e]);
               leaf();
             }
           }
@@ -1039,11 +1109,11 @@ async function simRun(){
     sim.running = false; $('simRun').disabled = false;
   }
   const secs = ((performance.now() - t0) / 1000).toFixed(1);
-  sim.ctx = { cands, defs, ref, w, mins, caps, tf, uniq, level, reqMask, prefMask, abIdx, prices, costCap };
+  sim.ctx = { cands, defs, ref, w, mins, caps, tf, uniq, level, reqMask, prefMask, abIdx, prices, costCap, mi, strict };
   sim.results = top.map(r => {
     const its = r.pick.map((j, k) => cands[k][j]);
     const totals = defs.map((d, s) => its.reduce((acc2, it) => { const v = itemVal(it, d, level); return uniq[s] ? Math.max(acc2, v) : acc2 + v; }, 0));
-    return { ...r, items: its, totals };
+    return { ...r, items: its, totals, fits: r.pick.map((j, k) => roles[k][j].fit) };
   });
   sim.sel = 0; sim.open = true;
   const ok = sim.results.filter(r => r.pen <= 0).length;
@@ -1086,6 +1156,8 @@ function condBadges(r){
   const { defs, mins, caps } = sim.ctx, out = [];
   sim.req.forEach(a => out.push(`<span class="badge ${have.has(a) ? 'ok' : 'no'}">${have.has(a) ? '✓' : '✗'} ${esc(a)}</span>`));
   sim.pref.forEach(a => out.push(`<span class="badge ${have.has(a) ? 'ok' : ''}">${have.has(a) ? '✓' : '–'} ${esc(a)}</span>`));
+  const mi = sim.ctx.mi;
+  (r.mats || []).forEach((n, i) => { if(n > mi.caps[i]) out.push(`<span class="badge no">✗ ${esc(mi.labels[i])} ${n}/${mi.caps[i]}개</span>`); });
   defs.forEach((d, s) => {
     if(!(mins[s] > 0)) return;
     const ok = Math.min(r.totals[s], caps[s]) >= mins[s] - 1e-9;
@@ -1100,7 +1172,8 @@ function deltaHtml(r, base){
     if(!(sim.w[d.k] || sim.min[d.k])) return;
     const x = Math.min(r.totals[s], caps[s]) - Math.min(base.totals[s], caps[s]);
     if(Math.abs(x) < 1e-6) return;
-    out.push(`<span class="${x > 0 ? 'up' : 'down'}">${esc(d.ko)} ${x > 0 ? '+' : '−'}${fmtStat(d, Math.abs(x), true)}</span>`);
+    const good = (sim.w[d.k] || 0) < 0 ? x < 0 : x > 0;   // for ✕ stats, less is better
+    out.push(`<span class="${good ? 'up' : 'down'}">${esc(d.ko)} ${x > 0 ? '+' : '−'}${fmtStat(d, Math.abs(x), true)}</span>`);
   });
   return out.slice(0, 5).join(' · ');
 }
@@ -1206,7 +1279,7 @@ function epicStatHtml(it){
   sim.defs.forEach(d => {
     const v = itemVal(it, d, sim.level); if(!v) return;
     const t = `${esc(d.ko)} ${fmtStat(d, v, true)}`;
-    if(sim.w[d.k] || sim.min[d.k]) main.push(`<b>${t}</b>`); else other.push(t);
+    if(sim.w[d.k] > 0 || sim.min[d.k]) main.push(`<b>${t}</b>`); else other.push(t);
   });
   return [main.join(' · '), other.length ? `<span class="muted">${other.slice(0, Math.max(1, 4 - main.length)).join(' · ')}</span>` : ''].filter(Boolean).join(' · ');
 }
@@ -1236,7 +1309,9 @@ function renderSimDetail(){
   const prefHit = sim.pref.filter(a => have.has(a));
   const scoreLine = `<p style="font-size:13px;margin:8px 0 0">점수 ${r.score.toFixed(2)} = 스탯 ${statSum.toFixed(2)}`
     + (prefHit.length ? ` + 있으면 좋은 능력 ${(prefHit.length * 2).toFixed(2)} (${prefHit.map(esc).join(', ')} × 2점)` : '')
-    + (r.pen > 0 ? ` − 조건 미달 감점 ${(r.pen * 10).toFixed(2)}` : '') + `</p>`;
+    + (r.rpen > 0.005 ? ` − 역할 감점 ${r.rpen.toFixed(2)}` : '')
+    + (r.pen > 0 ? ` − 조건 미달 감점 ${(r.pen * 10).toFixed(2)}` : '') + `</p>`
+    + (r.rpen > 0.005 ? '<p class="muted" style="font-size:12px;margin:2px 0 0">역할 감점: 고른 스탯과 상관없는 스탯(✕는 더 크게)에 성능을 쓴 만큼 깎았어요. 세부 옵션의 역할 엄격도로 조절해요.</p>' : '');
 
   const byCode = rowsByCode();
   const prices = sim.ctx.prices, costMemo = new Map();
@@ -1256,7 +1331,7 @@ function renderSimDetail(){
     return `<div class="slot gr-${esc(it.grade)}" style="padding:10px 12px;margin-bottom:8px">
       <div class="sl">${SLOTS[k].ko}</div>
       <div class="g-${esc(it.grade)}" style="font-weight:700;font-size:14px">${esc(it.name)} <span class="muted" style="font-weight:400;font-size:12px">${esc(GRADE_KO[it.grade] || it.grade)}</span></div>
-      <div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(itemStatLine(it))}${it.abilities.length ? ' · 능력: ' + esc(it.abilities.join(', ')) : ''}${prices.size ? ` · <b style="color:#a35200">${costOf(it.code, byCode, prices, costMemo).toLocaleString()} 크레딧</b>` : ''}</div>
+      <div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(itemStatLine(it))}${it.abilities.length ? ' · 능력: ' + esc(it.abilities.join(', ')) : ''}${r.fits && sim.ctx.w.some(x => x > 0) ? ` · 고른 스탯 비율 <b style="color:var(--ink)">${Math.round(r.fits[k] * 100)}%</b>` : ''}${prices.size ? ` · <b style="color:#a35200">${costOf(it.code, byCode, prices, costMemo).toLocaleString()} 크레딧</b>` : ''}</div>
       <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div><div class="lbl" style="font-size:12px">① 먼저 쓸 영웅 아이템 <span class="muted" style="font-weight:400">고른 스탯 기준</span></div>${recHtml}</div>
         <div><div class="lbl" style="font-size:12px">② 전설 조합 트리</div>${tree}</div>
@@ -1276,7 +1351,7 @@ function renderSimDetail(){
     <div class="dtabs">${[['stats', '스탯'], ['build', '조합 순서'], ['mats', '재료·크레딧']].map(([id, l]) => `<button type="button" data-dtab="${id}" class="${id === tab ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${pane('stats', statTable + scoreLine)}
     ${pane('build', `<p class="desc" style="margin:0 0 8px">부위마다 ① 영웅 아이템을 먼저 맞춰 쓰다가 ② 재료를 모아 전설로 바꾸는 순서예요. 영웅 추천은 같은 부위 영웅 아이템 중 고른 스탯 조건에 가장 잘 맞는 거예요.${missingMats ? ' 재료 테이블이 없어서 조합 트리가 중간에 끊길 수 있어요.' : ''}</p>${perItem.join('')}`)}
-    ${pane('mats', `<div class="lbl">필요한 기본 재료 (전부 합친 개수)</div><div class="row" style="gap:4px">${leafHtml || '<span class="muted">재료 정보가 없어요.</span>'}</div>${costHtml}`)}`;
+    ${pane('mats', `${sim.ctx.mi.labels.length ? `<p style="font-size:12.5px;margin:0 0 8px">전설 재료 개수: ${sim.ctx.mi.labels.map((l, i) => { const n = (r.mats || [])[i] || 0, over = n > sim.ctx.mi.caps[i]; return `<span class="${over ? 'warn-t' : ''}">${esc(l)} <b>${n}</b>/${sim.ctx.mi.caps[i]}</span>`; }).join(' · ')} <span class="muted">(최대 개수는 세부 옵션에서 바꿔요)</span></p>` : ''}<div class="lbl">필요한 기본 재료 (전부 합친 개수)</div><div class="row" style="gap:4px">${leafHtml || '<span class="muted">재료 정보가 없어요.</span>'}</div>${costHtml}`)}`;
 }
 
 
