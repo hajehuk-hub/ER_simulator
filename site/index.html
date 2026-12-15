@@ -286,6 +286,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
             <label class="row" style="display:inline-flex;gap:4px"><input type="checkbox" id="simGMythic"> 초월 <span class="muted">(인게임에서 얻기 힘들어 기본으로 빼요)</span></label></div>
           <label>캐릭터 레벨 (레벨당 오르는 스탯 계산용)<input id="simLevel" type="number" min="1" max="20"></label>
           <label>총 크레딧 상한 (비우면 제한 없음)<input id="simCostCap" type="number" min="0" step="10" placeholder="없음"></label>
+          <label>치명타 확률 상한 % <span class="muted">(넘는 만큼은 점수에 안 넣어요. 특성 등으로 치명타가 따로 붙으면 그만큼 낮춰요)</span><input id="simCritCap" type="number" min="1" max="100" step="5"></label>
           <div><span class="lbl">재료 가격 (크레딧, 0이나 빈칸이면 계산에서 빼요)</span>
             <div id="simPrices" class="row" style="gap:4px 14px;flex-wrap:wrap;margin-top:4px"></div>
             <button type="button" id="simPricesReset" style="margin-top:6px;font-size:12px;padding:3px 8px">기본 가격으로 되돌리기</button></div>
@@ -482,6 +483,7 @@ const PRESETS = {
   '탱커': { maxHp:4, defense:4, cooldownReduction:2, uniqueTenacity:1 },
 };
 const ITEM_TABLES = ['ItemWeapon', 'ItemArmor', 'ItemMisc', 'ItemSpecial', 'ItemConsumable'];
+const CRIT_KEY = 'criticalStrikeChance';
 const SIM_KEY = 'er_sim_settings';
 // Shop prices of materials, in credits (main mode). Matched to items by Korean name, spaces ignored.
 let DEFAULT_PRICES = { '생명의 나무':200, '운석':200, '미스릴':250, '포스 코어':350, 'VF 혈액 샘플':500 };
@@ -489,7 +491,7 @@ const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'step', 'items
 
 const sim = {
   wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{}, min:{}, req:[], pref:[],
-  level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, prices:null,
+  level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, prices:null,
   results:[], ctx:null, sel:0, running:false, items:null, defs:[], ratio:{},
 };
 try{
@@ -794,6 +796,7 @@ function renderSimInputs(){
   $('simGMythic').checked = !!sim.grades.Mythic;
   $('simLevel').value = sim.level;
   $('simCostCap').value = sim.costCap > 0 ? sim.costCap : '';
+  $('simCritCap').value = sim.critCap > 0 ? sim.critCap : 100;
   renderSimPrices();
   $('simExclMode').checked = !!sim.exclMode;
   $('simExclOnly').checked = !!sim.exclOnly;
@@ -897,6 +900,7 @@ $('simGLegend').addEventListener('change', e => { sim.grades.Legend = e.target.c
 $('simGMythic').addEventListener('change', e => { sim.grades.Mythic = e.target.checked; renderWeaponList(); simSave(); });
 $('simLevel').addEventListener('change', e => { sim.level = Math.min(20, Math.max(1, Number(e.target.value) || 20)); e.target.value = sim.level; simSave(); });
 $('simCostCap').addEventListener('change', e => { const v = Number(e.target.value); sim.costCap = v > 0 ? v : 0; simSave(); });
+$('simCritCap').addEventListener('change', e => { const v = Math.round(Number(e.target.value)); sim.critCap = v >= 1 && v <= 100 ? v : 100; e.target.value = sim.critCap; simSave(); });
 function renderSimPrices(){
   const names = [...new Set([...Object.keys(DEFAULT_PRICES), ...Object.keys(sim.prices || {})])];
   $('simPrices').innerHTML = names.map(n => `<label>${esc(n)}<input type="number" min="0" step="10" data-price="${esc(n)}" value="${Number(sim.prices[n]) > 0 ? Number(sim.prices[n]) : ''}" placeholder="0"></label>`).join('');
@@ -933,7 +937,9 @@ async function simRun(){
   const uniq = defs.map(d => isUnique(d.k));
   const w = defs.map(d => sim.w[d.k] || 0);
   const mins = defs.map(d => { const m = sim.min[d.k]; if(!(m > 0)) return 0; return sim.ratio[d.k] ? m / 100 : m; });
-  const caps = defs.map(() => Infinity);
+  // crit chance past 100% does nothing: count it only up to the cap (default 100%, lower it for crit from other sources)
+  const critCap = sim.critCap > 0 ? Math.min(100, sim.critCap) : 100;
+  const caps = defs.map(d => d.k === CRIT_KEY ? (sim.ratio[d.k] ? critCap / 100 : critCap) : Infinity);
   const tf = defs.map(d => d.k === CDR_KEY ? cdrReal : null);   // cooldown: score by the real reduction
   if(!w.some(x => x > 0) && !mins.some(x => x > 0) && !sim.req.length && !sim.pref.length){
     msg('simMsg', 'warn', '원하는 스탯의 중요도를 하나 이상 고르거나, 능력 조건을 넣어주세요. 위의 "평타 딜러", "스킬 딜러" 같은 버튼을 눌러도 돼요.'); return;
@@ -950,6 +956,7 @@ async function simRun(){
       let mx = 0; for(const v of vec[k]) if(v[s] > mx) mx = v[s];
       r = uniq[s] ? Math.max(r, mx) : r + mx;
     }
+    if(r > caps[s]) r = caps[s];
     return tf[s] ? tf[s](r) : r;
   });
   const abIdx = new Map();
@@ -961,7 +968,7 @@ async function simRun(){
 
   const single = (k, j) => {
     const v = vec[k][j]; let s = 0;
-    for(let i = 0; i < S; i++) if(w[i] && ref[i] > 0) s += w[i] * (tf[i] ? tf[i](v[i]) : v[i]) / ref[i];
+    for(let i = 0; i < S; i++) if(w[i] && ref[i] > 0){ const x = v[i] > caps[i] ? caps[i] : v[i]; s += w[i] * (tf[i] ? tf[i](x) : x) / ref[i]; }
     const m = amask[k][j];
     return s + 2 * popcnt(m & prefMask) + 3 * popcnt(m & reqMask);
   };
@@ -989,7 +996,7 @@ async function simRun(){
   const leaf = () => {
     const t = acc[5]; let sc = 0, pen = 0;
     for(let i = 0; i < S; i++){
-      const raw = t[i];
+      const raw = t[i] > caps[i] ? caps[i] : t[i];
       if(w[i] && ref[i] > 0) sc += w[i] * (tf[i] ? tf[i](raw) : raw) / ref[i];
       if(mins[i] > 0 && raw < mins[i]) pen += (mins[i] - raw) / mins[i];
     }
@@ -1173,8 +1180,8 @@ function recipeEpics(code, byCode, depth = 0, out = new Set()){
 }
 // one item's score with the user's weights, on the same scale as the search
 function itemFit(it){
-  const { defs, ref, w, tf, level } = sim.ctx; let s = 0;
-  defs.forEach((d, i) => { if(w[i] && ref[i] > 0){ const raw = itemVal(it, d, level); s += w[i] * (tf[i] ? tf[i](raw) : raw) / ref[i]; } });
+  const { defs, ref, w, tf, level, caps } = sim.ctx; let s = 0;
+  defs.forEach((d, i) => { if(w[i] && ref[i] > 0){ const raw = Math.min(itemVal(it, d, level), caps[i]); s += w[i] * (tf[i] ? tf[i](raw) : raw) / ref[i]; } });
   return s;
 }
 function epicRecs(k, finalIt, byCode){
@@ -1211,14 +1218,14 @@ function itemStatLine(it){
 function renderSimDetail(){
   const r = sim.results[sim.sel]; if(!r){ $('simDetail').innerHTML = ''; return; }
   const { defs, caps, mins, ref, w, tf } = sim.ctx;
-  const contrib = s => (w[s] && ref[s] > 0) ? w[s] * (tf[s] ? tf[s](r.totals[s]) : r.totals[s]) / ref[s] : 0;
+  const contrib = s => { if(!(w[s] && ref[s] > 0)) return 0; const x = Math.min(r.totals[s], caps[s]); return w[s] * (tf[s] ? tf[s](x) : x) / ref[s]; };
   const rows = defs.map((d, s) => ({ d, s, x: r.totals[s] })).filter(o => o.x || sim.w[o.d.k] || sim.min[o.d.k]);
   rows.sort((a, b) => ((sim.w[b.d.k] || 0) + (sim.min[b.d.k] ? 1 : 0)) - ((sim.w[a.d.k] || 0) + (sim.min[a.d.k] ? 1 : 0)));
   const statTable = `<div class="scroll" style="max-height:none"><table><thead><tr><th>스탯</th><th>합계</th><th>중요도</th><th>점수</th><th>최소 목표</th><th>메모</th></tr></thead><tbody>${
     rows.map(({ d, s, x }) => {
       const capped = x > caps[s] + 1e-9, v = Math.min(x, caps[s]);
       const short = mins[s] > 0 && v < mins[s];
-      const memo = [capped ? `상한 적용 (원래 ${fmtStat(d, x)})` : '', short ? '<span class="warn-t">목표 미달</span>' : '', isUnique(d.k) ? '고유: 가장 높은 값 하나만 적용' : ''].filter(Boolean).join(' · ');
+      const memo = [capped ? (d.k === CRIT_KEY ? `${fmtStat(d, caps[s])} 넘는 치명타는 효과 없음 (원래 ${fmtStat(d, x)})` : `상한 적용 (원래 ${fmtStat(d, x)})`) : '', short ? '<span class="warn-t">목표 미달</span>' : '', isUnique(d.k) ? '고유: 가장 높은 값 하나만 적용' : ''].filter(Boolean).join(' · ');
       const wl = d.info ? '표시만' : LV_LABEL[Math.max(0, LV.indexOf(sim.w[d.k] || 0))];
       const c = contrib(s);
       return `<tr><td>${esc(d.ko)}</td><td><b>${fmtStat(d, v)}</b></td><td>${wl}</td><td>${c ? '+' + c.toFixed(2) : ''}</td><td>${sim.min[d.k] != null ? esc(sim.min[d.k]) + (d.pct && d.k !== CDR_KEY ? '%' : '') : ''}</td><td>${memo}</td></tr>`;
