@@ -201,6 +201,12 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .detail h3{font-size:14px;margin:18px 0 6px}
 .chipx{display:inline-flex;align-items:center;gap:2px;padding:3px 3px 3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;margin:2px 4px 2px 0}
 .chipx button{border:none;background:none;color:inherit;padding:0 6px;font-size:14px;line-height:1}
+.chipx.red{background:#fff0f0;color:#c92a2a}
+.slot,.mslot,.wbtn{position:relative}
+.banbtn{position:absolute;top:2px;right:3px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;font-size:12px;line-height:1;color:#adb5bd;background:transparent;cursor:pointer;opacity:0;transition:opacity .12s}
+.slot:hover .banbtn,.mslot:hover .banbtn,.wbtn:hover .banbtn,.banbtn:focus{opacity:1}
+.banbtn:hover{background:#ffe3e3;color:#c92a2a}
+@media (hover:none){.banbtn{opacity:.7}}
 .chipx button:hover{background:none;opacity:.6}
 .chipx.blue{background:#eef3ff;color:#2848a8}
 .warn-t{color:var(--err)}
@@ -270,6 +276,13 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
         <div id="simFixedChips"></div>
         <input id="simFixedInput" type="text" autocomplete="off" placeholder="방어구 이름 (예: 팬텀 자켓, ㅍㅌㅈㅋ)">
         <p class="desc" style="margin:10px 0 0">꼭 넣고 싶은 옷·머리·팔·다리 장비가 있으면 골라요. 없으면 그냥 다음으로 넘어가도 돼요.</p>
+        <div class="stephead" style="margin-top:18px"><span class="stepno" style="background:var(--err)">⊘</span>제외할 아이템 <span class="opt">선택 · 무기·방어구 모두</span></div>
+        <div id="simBanChips"></div>
+        <input id="simBanInput" type="text" autocomplete="off" placeholder="뺄 아이템 이름 (예: 성기사의 투구, ㅅㄱㅅ)">
+        <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;margin-top:8px">
+          <p class="desc" style="margin:0">추천 결과나 1단계 무기 목록의 <b>⊘</b> 버튼으로도 바로 뺄 수 있어요. 제외한 아이템은 추천과 영웅 아이템 추천에서 아예 빠져요.</p>
+          <button type="button" class="linkbtn" id="simBanClear" style="white-space:nowrap" hidden>전부 풀기</button>
+        </div>
       </div>
       <div class="spage" data-step="3" hidden>
         <div class="stephead"><span class="stepno">3</span>원하는 스탯</div>
@@ -515,7 +528,7 @@ const STRICT = { off:0, low:0.25, mid:0.5, high:1 };
 const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'step', 'items', 'defs', 'ratio', 'stats'];
 
 const sim = {
-  wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{ ...DEFAULT_W }, min:{}, req:[], pref:[],
+  wtype:'', fixed:[], ban:[], grades:{ Legend:true, Mythic:false }, w:{ ...DEFAULT_W }, min:{}, req:[], pref:[],
   level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, strict:'mid', prices:null, matCaps:null,
   results:[], ctx:null, sel:0, running:false, items:null, defs:[], ratio:{},
 };
@@ -534,6 +547,7 @@ function applyDefaultPrices(){ if(!sim.pricesCustom || !sim.prices || typeof sim
 applyDefaultPrices();
 if(!sim.matCaps || typeof sim.matCaps !== 'object') sim.matCaps = { ...DEFAULT_MATCAPS };
 if(!(sim.strict in STRICT)) sim.strict = 'mid';
+sim.ban = Array.isArray(sim.ban) ? sim.ban.map(String) : [];
 function simSave(){
   try{
     const o = { v: 3 };
@@ -551,7 +565,7 @@ function renderStepper(){
   const nArmor = sim.fixed.filter(c => { const it = itemByCode(c); return it && it.slot !== 'Weapon'; }).length;
   const steps = [
     ['무기', (fixedWeapon() || {}).name || (WTYPE_KO[sim.wtype] || sim.wtype || '–') + ' · 자동'],
-    ['필수 방어구', nArmor ? nArmor + '개' : '없음'],
+    ['필수·제외', `${nArmor ? nArmor + '개' : '없음'}${sim.ban.length ? ' · 제외 ' + sim.ban.length : ''}`],
     ['스탯', nW ? nW + '개' : '미선택'],
     ['능력', nAb ? nAb + '개' : '없음'],
     ['세부 옵션', sim.grades.Mythic ? '초월 포함' : '기본'],
@@ -855,20 +869,33 @@ function renderSimPresets(){
   $('simPresets').innerHTML = Object.keys(PRESETS).map(p => `<button type="button" class="chip" data-preset="${esc(p)}">${esc(p)}</button>`).join('');
 }
 function chipList(arr, kind, label){
-  return arr.map(v => `<span class="chipx ${kind === 'fixed' ? 'blue' : ''}">${esc(label(v))}<button type="button" data-del="${kind}" data-v="${esc(v)}" title="빼기">×</button></span>`).join('');
+  return arr.map(v => `<span class="chipx ${kind === 'fixed' ? 'blue' : kind === 'ban' ? 'red' : ''}">${esc(label(v))}<button type="button" data-del="${kind}" data-v="${esc(v)}" title="${kind === 'ban' ? '다시 넣기' : '빼기'}">×</button></span>`).join('');
 }
 const itemByCode = c => (sim.items || []).find(i => i.code === c);
 const fixedWeapon = () => sim.fixed.map(itemByCode).find(it => it && it.slot === 'Weapon') || null;
 // weapons the user can pick: completed, allowed grade, not another mode's item
-const weaponPickable = it => it.slot === 'Weapon' && it.completed && sim.grades[it.grade] && !(sim.exclMode && it.mode);
+const weaponPickable = it => it.slot === 'Weapon' && it.completed && sim.grades[it.grade] && !(sim.exclMode && it.mode) && !isBanned(it);
 function renderWeaponList(){
   const box = $('simWeaponList'); if(!box) return;
   const cur = fixedWeapon();
   const list = (sim.items || []).filter(it => weaponPickable(it) && it.wtype === sim.wtype)
     .sort((a, b) => (a.grade === b.grade ? 0 : a.grade === 'Legend' ? -1 : 1) || a.name.localeCompare(b.name, 'ko'));
   box.innerHTML = `<button type="button" class="wbtn auto ${cur ? '' : 'on'}" data-wcode=""><b>자동 추천</b><small>이 종류의 무기 중에서 조건에 가장 맞는 걸 골라요</small></button>`
-    + list.map(it => `<button type="button" class="wbtn ${cur && cur.code === it.code ? 'on' : ''}" data-wcode="${esc(it.code)}"><b class="g-${esc(it.grade)}">${esc(it.name)}</b><small>${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</small></button>`).join('')
+    + list.map(it => `<button type="button" class="wbtn ${cur && cur.code === it.code ? 'on' : ''}" data-wcode="${esc(it.code)}"><span class="banbtn" role="button" data-ban="${esc(it.code)}" title="이 무기 제외하기">⊘</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b><small>${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</small></button>`).join('')
     + (list.length ? '' : '<p class="muted" style="grid-column:1/-1;margin:4px 0">고를 수 있는 무기가 아직 없어요.</p>');
+}
+function banItem(code, rerun){
+  const c = String(code), it = itemByCode(c);
+  if(!sim.ban.includes(c)) sim.ban.push(c);
+  sim.fixed = sim.fixed.filter(x => x !== c);           // a banned item can't also be required
+  renderSimChips(); simSave();
+  if(rerun && sim.results && sim.results.length){
+    simRun().then(() => {
+      if(!it) return;
+      const m = $('simMsg'), warn = m.className.includes('warn');
+      msg('simMsg', warn ? 'warn' : 'ok', `${it.name}을(를) 뺐어요. ${warn ? m.textContent : '다시 계산한 결과예요. 2단계에서 다시 풀 수 있어요.'}`);
+    });
+  }
 }
 function pickWeapon(code){
   const it = code ? itemByCode(code) : null;
@@ -881,6 +908,10 @@ function pickWeapon(code){
 function renderSimChips(){
   const byCode = new Map((sim.items || []).map(i => [i.code, i]));
   $('simFixedChips').innerHTML = chipList(sim.fixed.filter(c => { const it = byCode.get(c); return !it || it.slot !== 'Weapon'; }), 'fixed', c => { const it = byCode.get(c); return it ? `${slotKo(it.slot)} · ${it.name}` : `#${c}`; });
+  $('simBanChips').innerHTML = sim.ban.length
+    ? chipList(sim.ban, 'ban', c => { const it = byCode.get(c); return it ? `${slotKo(it.slot)} · ${it.name}` : `#${c}`; })
+    : '<span class="muted" style="font-size:12.5px">제외한 아이템이 없어요.</span>';
+  $('simBanClear').hidden = !sim.ban.length;
   renderWeaponList();
   $('simReqChips').innerHTML = chipList(sim.req, 'req', v => v);
   $('simPrefChips').innerHTML = chipList(sim.pref, 'pref', v => v);
@@ -915,8 +946,9 @@ function simRefresh(){
 document.addEventListener('er-data', debounce(simRefresh, 250));
 
 // ---- candidates ----
+const isBanned = it => sim.ban.includes(it.code);
 function eligible(it, slotKey){
-  if(it.slot !== slotKey || !it.completed || !sim.grades[it.grade]) return false;
+  if(it.slot !== slotKey || !it.completed || !sim.grades[it.grade] || isBanned(it)) return false;
   if(slotKey === 'Weapon' && it.wtype !== sim.wtype) return false;
   if(sim.exclMode && it.mode) return false;
   if(sim.exclOnly && it.only && slotKey !== 'Weapon') return false;
@@ -941,7 +973,16 @@ function abilityOptions(){
 
 // ---- events ----
 attachAC($('simWeaponSearch'), weaponOptions, o => pickWeapon(o.value));
-$('simWeaponList').addEventListener('click', e => { const b = e.target.closest('button[data-wcode]'); if(b) pickWeapon(b.dataset.wcode); });
+$('simWeaponList').addEventListener('click', e => {
+  const x = e.target.closest('[data-ban]'); if(x){ e.preventDefault(); banItem(x.dataset.ban, false); return; }
+  const b = e.target.closest('button[data-wcode]'); if(b) pickWeapon(b.dataset.wcode);
+});
+function banOptions(){
+  return (sim.items || []).filter(it => it.completed && (it.grade === 'Legend' || it.grade === 'Mythic') && !isBanned(it))
+    .map(it => mkOpt(it.name, { value: it.code, sub: `${slotKo(it.slot)}${it.slot === 'Weapon' ? ' · ' + (WTYPE_KO[it.wtype] || it.wtype) : ''} · ${GRADE_KO[it.grade] || it.grade}${it.abilities.length ? ' · ' + it.abilities.join(', ') : ''}` }));
+}
+attachAC($('simBanInput'), banOptions, o => banItem(o.value, false));
+$('simBanClear').addEventListener('click', () => { sim.ban = []; renderSimChips(); simSave(); });
 attachAC($('simFixedInput'), fixedOptions, o => {
   const it = (sim.items || []).find(i => i.code === o.value); if(!it) return;
   if(sim.fixed.includes(it.code)) return;
@@ -961,6 +1002,7 @@ $('simSettings').addEventListener('click', e => {
     if(kind === 'fixed') sim.fixed = sim.fixed.filter(c => c !== v);
     if(kind === 'req') sim.req = sim.req.filter(c => c !== v);
     if(kind === 'pref') sim.pref = sim.pref.filter(c => c !== v);
+    if(kind === 'ban') sim.ban = sim.ban.filter(c => c !== v);
     renderSimChips(); simSave(); return;
   }
   const wb = e.target.closest('.weight button[data-w]');
@@ -1033,7 +1075,7 @@ async function simRun(){
     cands[si] = [f];
   }
   const empty = SLOTS.filter((s, i) => !cands[i].length).map(s => s.ko);
-  if(empty.length){ msg('simMsg', 'warn', `후보가 하나도 없는 부위가 있어요: ${empty.join(', ')}. 등급이나 세부 옵션을 확인해주세요.`); return; }
+  if(empty.length){ msg('simMsg', 'warn', `${empty.join(', ')}에 고를 수 있는 아이템이 없어요. 2단계의 제외한 아이템이나 등급·세부 옵션을 확인해주세요.`); return; }
 
   const defs = sim.defs, S = defs.length, level = sim.level;
   const uniq = defs.map(d => isUnique(d.k));
@@ -1207,7 +1249,7 @@ function keyTotals(r){
   }).join(' · ');
 }
 function slotHtml(it, k){
-  return `<div class="slot gr-${esc(it.grade)}"><div class="sl">${SLOTS[k].ko}${sim.fixed.includes(it.code) ? ' · 필수' : ''}</div>
+  return `<div class="slot gr-${esc(it.grade)}"><span class="banbtn" role="button" data-ban="${esc(it.code)}" title="이 아이템 빼고 다시 계산">⊘</span><div class="sl">${SLOTS[k].ko}${sim.fixed.includes(it.code) ? ' · 필수' : ''}</div>
     <div class="g-${esc(it.grade)} nm" style="font-weight:600">${esc(it.name)}${it.support ? '<span class="stag">서포터</span>' : ''}</div>
     <div class="muted" style="font-size:11.5px">${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</div></div>`;
 }
@@ -1264,7 +1306,7 @@ function renderSimResults(){
     </div>`;
     const cells = r.items.map((it, k) => {
       const chg = it.code !== base.items[k].code;
-      return `<div class="mslot gr-${esc(it.grade)}${chg ? ' chg' : ''}" title="${esc(SLOTS[k].ko + (chg ? ' · 1위와 다른 부위' : '') + (it.abilities.length ? ' · ' + it.abilities.join(', ') : ''))}"><span class="sl">${SLOTS[k].ko}${it.support ? ' · 서포터' : ''}</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b></div>`;
+      return `<div class="mslot gr-${esc(it.grade)}${chg ? ' chg' : ''}"><span class="banbtn" role="button" data-ban="${esc(it.code)}" title="이 아이템 빼고 다시 계산">⊘</span><div title="${esc(SLOTS[k].ko + (chg ? ' · 1위와 다른 부위' : '') + (it.abilities.length ? ' · ' + it.abilities.join(', ') : ''))}"><span class="sl">${SLOTS[k].ko}${it.support ? ' · 서포터' : ''}</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b></div></div>`;
     }).join('');
     return `
     <div class="combo mini ${cls}" data-n="${n}" data-names="${names}">
@@ -1278,6 +1320,8 @@ function renderSimResults(){
   if(el && sim.open){ el.after(det); det.hidden = false; renderSimDetail(); }
 }
 $('simList').addEventListener('click', e => {
+  const x = e.target.closest('[data-ban]');
+  if(x){ banItem(x.dataset.ban, true); return; }
   const c = e.target.closest('.combo[data-n]'); if(!c) return;
   const n = Number(c.dataset.n);
   if(n === sim.sel) sim.open = !sim.open; else { sim.sel = n; sim.open = true; }
@@ -1321,7 +1365,7 @@ function itemFit(it){
 function epicRecs(k, finalIt, byCode){
   const inRecipe = recipeEpics(finalIt.code, byCode);
   const slotOk = it => it.slot === SLOTS[k].key && it.grade === 'Epic' && it.completed && (k !== 0 || it.wtype === finalIt.wtype);
-  const pool = (sim.items || []).filter(it => slotOk(it) && (inRecipe.has(it.code) ||
+  const pool = (sim.items || []).filter(it => slotOk(it) && !isBanned(it) && (inRecipe.has(it.code) ||
     (!(sim.exclMode && it.mode) && !(sim.exclOnly && it.only && k !== 0))));
   const legendFit = itemFit(finalIt);
   const scored = pool.map(it => {
