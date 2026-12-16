@@ -4,7 +4,95 @@ on:
   schedule:
     - cron: '23 */6 * * *'        # 6시간마다 확인 (UTC 기준, 바뀐 게 없으면 API 2번만 불러요)
   workflow_dispatch:              # Actions 탭에서 직접 실행
+    inputs:name: 게임 데이터 업데이트
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'        # 평소: 6시간마다 확인 (UTC 기준, 바뀐 게 없으면 API 2번만 불러요)
+    - cron: '*/10 15-23 * * 3'    # 패치일 목요일(한국 시간 00:00~08:59 = UTC 수요일 15~23시): 10분마다
+    - cron: '*/10 0-14 * * 4'     # 패치일 목요일(한국 시간 09:00~23:59 = UTC 목요일 0~14시): 10분마다
+  workflow_dispatch:              # Actions 탭에서 직접 실행
     inputs:
+      force:
+        description: '바뀐 게 없어도 전부 다시 받기'
+        type: boolean
+        default: false
+  push:                           # 페이지·설정·스크립트를 바꿔 올리면 바로 다시 만들어요
+    branches: [main]
+    paths:
+      - 'site/index.html'
+      - 'config/**'
+      - 'scripts/**'
+      - '.github/workflows/update-data.yml'
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      deploy: ${{ steps.save.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 게임 데이터 받기 (API 키는 저장소 Secret에서만 읽어요)
+        env:
+          ER_API_KEY: ${{ secrets.ER_API_KEY }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+          # 예약 실행에서 바뀐 게 없으면 '마지막 확인' 기록은 50분에 한 번만 남겨요 (목요일 10분 확인 때 기록이 너무 쌓이지 않게)
+          RECORD_EVERY_MIN: ${{ github.event_name == 'schedule' && '50' || '0' }}
+        run: node scripts/update-data.mjs $FORCE
+
+      - name: 바뀐 데이터 저장
+        id: save
+        run: |
+          git add -A site/data
+          if git diff --cached --quiet; then
+            echo "바뀐 데이터 없음"
+            changed=false
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+            git commit -m "게임 데이터 업데이트"
+            git push
+            changed=true
+          fi
+          if [ "$changed" = true ] || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pages 설정 확인
+        if: steps.save.outputs.deploy == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: 공개할 파일 묶기 (site 폴더만)
+        if: steps.save.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
       force:
         description: '바뀐 게 없어도 전부 다시 받기'
         type: boolean
