@@ -124,7 +124,12 @@ async function main(){
   const prevSrc = (prev && prev.version === VERSION && prev.source) || {};
   const abilitiesSrc = await readJson(path.join(CONFIG, 'abilities.json'), { items: [] });
   const pricesSrc = await readJson(path.join(CONFIG, 'prices.json'), {});
-  const inputs = sha(JSON.stringify([VERSION, abilitiesSrc, pricesSrc]));
+  const supportSrc = await readJson(path.join(CONFIG, 'support.json'), {});
+  const supportOverrides = {
+    include: (Array.isArray(supportSrc.include) ? supportSrc.include : []).map(String),
+    exclude: (Array.isArray(supportSrc.exclude) ? supportSrc.exclude : []).map(String),
+  };
+  const inputs = sha(JSON.stringify([VERSION, abilitiesSrc, pricesSrc, supportOverrides]));
 
   log(`API: ${BASE}`);
   // 1. which tables changed (one call)
@@ -144,7 +149,8 @@ async function main(){
   const sameTable = t => !FORCE && tableHash[t] && prevSrc.tableHash && prevSrc.tableHash[t] === tableHash[t] && prev.tables && Array.isArray(prev.tables[t]);
   const sameNames = !FORCE && prevSrc.l10nId === l10nId && prev && prev.names;
 
-  if(TABLES.every(sameTable) && sameNames && prevSrc.inputs === inputs){
+  const haveSupport = !!prev && Array.isArray(prev.supportAbilities);
+  if(TABLES.every(sameTable) && sameNames && haveSupport && prevSrc.inputs === inputs){
     // nothing changed: only record when we checked
     prev.checkedAt = now;
     if(!prev.firstBuiltAt) prev.firstBuiltAt = prev.updatedAt || now;
@@ -168,19 +174,27 @@ async function main(){
 
   // 4. item names from the Korean language file (the file itself needs no key)
   const codes = new Set(TABLES.flatMap(t => tables[t].map(r => String(r.code))));
-  let names;
-  if(sameNames && TABLES.every(sameTable)){ names = prev.names; log('  한국어 이름: 그대로'); }
+  let names, supportAbilities;
+  if(sameNames && haveSupport && TABLES.every(sameTable)){ names = prev.names; supportAbilities = prev.supportAbilities; log('  한국어 이름: 그대로'); }
   else {
     const res = await fetch(l10nPath);
     if(!res.ok) throw new Error(`언어 파일: HTTP ${res.status}`);
     const text = (await res.text()).replace(/^﻿/, '');
     names = {};
+    // supporter abilities: an item ability whose official text targets allies (아군)
+    const abName = new Map(), abAlly = new Set();
     for(const line of text.split(/\r?\n/)){
       const i = line.indexOf('┃'); if(i < 0) continue;
-      const m = /^Item\/Name\/(\d+)$/.exec(line.slice(0, i).trim());
-      if(m && codes.has(m[1])) names[m[1]] = stripTags(line.slice(i + 1)).trim();
+      const key = line.slice(0, i).trim(), val = line.slice(i + 1);
+      const m = /^Item\/Name\/(\d+)$/.exec(key);
+      if(m){ if(codes.has(m[1])) names[m[1]] = stripTags(val).trim(); continue; }
+      const k = /^Item\/Skills\/(\d+)(?:\/(\w+))?$/.exec(key);
+      if(!k) continue;
+      if(k[2] === 'Name' || (!k[2] && !abName.has(k[1]))) abName.set(k[1], stripTags(val).trim());
+      else if(k[2] && /아군/.test(val)) abAlly.add(k[1]);
     }
-    log(`  한국어 이름: ${Object.keys(names).length}개`);
+    supportAbilities = [...new Set([...abAlly].map(c => abName.get(c)).filter(Boolean))].sort();
+    log(`  한국어 이름: ${Object.keys(names).length}개 · 서포터 능력: ${supportAbilities.length}개`);
     if(!Object.keys(names).length) throw new Error('언어 파일에서 아이템 이름을 찾지 못했어요');
   }
 
@@ -190,7 +204,7 @@ async function main(){
   for(const [k, v] of Object.entries(pricesSrc || {})) if(Number(v) > 0) prices[k] = Number(v);
   log(`  능력 정보: 아이템 ${Object.keys(abilities).length}개 · 재료 가격 ${Object.keys(prices).length}개`);
 
-  const content = { prices, tables, names, abilities };
+  const content = { prices, tables, names, abilities, supportAbilities, supportOverrides };
   const contentHash = sha(JSON.stringify(content));
   const changed = !prev || prevSrc.contentHash !== contentHash;
   // game data (tables + names) vs. our own settings (abilities, prices): only the first counts as a game data change
