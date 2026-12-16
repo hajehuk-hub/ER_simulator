@@ -104,8 +104,22 @@ function buildAbilities(src, tables, names){
   return out;
 }
 
+async function save(game){
+  const json = JSON.stringify(game);
+  if(json.includes(KEY)) throw new Error('결과물에 API 키가 들어 있어서 저장을 멈췄어요');
+  await mkdir(path.dirname(OUT), { recursive: true });
+  await writeFile(OUT + '.tmp', json);
+  await rename(OUT + '.tmp', OUT);
+  for await (const f of walk(SITE)){
+    if((await readFile(f, 'utf8')).includes(KEY)) throw new Error(`${path.relative(ROOT, f)}에 API 키가 들어 있어요. 이 파일을 공개하면 안 돼요`);
+  }
+  return json.length;
+}
+const gameDataHash = (tables, names) => sha(JSON.stringify([tables, names]));
+
 // ---------- main ----------
 async function main(){
+  const now = new Date().toISOString();
   const prev = await readJson(OUT, null);
   const prevSrc = (prev && prev.version === VERSION && prev.source) || {};
   const abilitiesSrc = await readJson(path.join(CONFIG, 'abilities.json'), { items: [] });
@@ -131,7 +145,13 @@ async function main(){
   const sameNames = !FORCE && prevSrc.l10nId === l10nId && prev && prev.names;
 
   if(TABLES.every(sameTable) && sameNames && prevSrc.inputs === inputs){
-    log(`변경 없음 — 게임 데이터와 설정이 그대로예요. (API 호출 ${calls}번)`);
+    // nothing changed: only record when we checked
+    prev.checkedAt = now;
+    if(!prev.firstBuiltAt) prev.firstBuiltAt = prev.updatedAt || now;
+    if(prev.dataChangedAt === undefined) prev.dataChangedAt = null;
+    if(!prev.source.dataHash) prev.source.dataHash = gameDataHash(prev.tables, prev.names);
+    await save(prev);
+    log(`변경 없음 — 게임 데이터와 설정이 그대로예요. 확인 시각만 기록했어요. (API 호출 ${calls}번)`);
     return;
   }
 
@@ -173,23 +193,23 @@ async function main(){
   const content = { prices, tables, names, abilities };
   const contentHash = sha(JSON.stringify(content));
   const changed = !prev || prevSrc.contentHash !== contentHash;
+  // game data (tables + names) vs. our own settings (abilities, prices): only the first counts as a game data change
+  const dataHash = gameDataHash(tables, names);
+  const prevDataHash = prev ? (prevSrc.dataHash || gameDataHash(prev.tables, prev.names)) : null;
+  const dataChanged = !!prev && prevDataHash !== dataHash;
   const game = {
     format: 'er-sim-public', version: VERSION,
-    updatedAt: changed ? new Date().toISOString() : prev.updatedAt,
-    source: { tableHash, l10nId, inputs, contentHash },
+    updatedAt: changed ? now : prev.updatedAt,
+    checkedAt: now,
+    firstBuiltAt: prev ? (prev.firstBuiltAt || prev.updatedAt || now) : now,
+    dataChangedAt: dataChanged ? now : (prev && prev.dataChangedAt ? prev.dataChangedAt : null),
+    source: { tableHash, l10nId, inputs, contentHash, dataHash },
     ...content,
   };
-  const json = JSON.stringify(game);
 
-  // 6. key check before anything is saved
-  if(json.includes(KEY)) throw new Error('결과물에 API 키가 들어 있어서 저장을 멈췄어요');
-  await mkdir(path.dirname(OUT), { recursive: true });
-  await writeFile(OUT + '.tmp', json);
-  await rename(OUT + '.tmp', OUT);
-  for await (const f of walk(SITE)){
-    if((await readFile(f, 'utf8')).includes(KEY)) throw new Error(`${path.relative(ROOT, f)}에 API 키가 들어 있어요. 이 파일을 공개하면 안 돼요`);
-  }
-  log(`${changed ? '저장했어요' : '게임 데이터는 같고 확인 정보만 바꿨어요'}: site/data/game.json (${Math.round(json.length / 1024)}KB, API 호출 ${calls}번)`);
+  // 6. key check happens inside save() before anything is written
+  const size = await save(game);
+  log(`${dataChanged ? '게임 데이터가 바뀌어서 저장했어요' : changed ? '설정이 바뀌어서 저장했어요' : '게임 데이터는 같고 확인 정보만 바꿨어요'}: site/data/game.json (${Math.round(size / 1024)}KB, API 호출 ${calls}번)`);
 }
 
 main().catch(e => fail(e.message));
