@@ -151,7 +151,12 @@ async function main(){
 
   const haveSupport = !!prev && Array.isArray(prev.supportAbilities);
   if(TABLES.every(sameTable) && sameNames && haveSupport && prevSrc.inputs === inputs){
-    // nothing changed: only record when we checked
+    // nothing changed: only record when we checked (at most every RECORD_EVERY_MIN minutes, if set)
+    const every = Number(process.env.RECORD_EVERY_MIN || 0);
+    if(every > 0 && prev.checkedAt && Date.now() - Date.parse(prev.checkedAt) < every * 60000){
+      log(`변경 없음 — 확인 기록은 ${every}분 안에 이미 남겨서 이번엔 건너뛰어요. (API 호출 ${calls}번)`);
+      return;
+    }
     prev.checkedAt = now;
     if(!prev.firstBuiltAt) prev.firstBuiltAt = prev.updatedAt || now;
     if(prev.dataChangedAt === undefined) prev.dataChangedAt = null;
@@ -223,7 +228,7 @@ async function main(){
 
   // 6. key check happens inside save() before anything is written
   const size = await save(game);
-  log(`${dataChanged ? '게임 데이터가 바뀌어서 저장했어요' : changed ? '설정이 바뀌어서 저장했어요' : '게임 데이터는 같고 확인 정보만 바꿨어요'}: site/data/game.json (${Math.round(size / 1024)}KB, API 호출 ${calls}번)`);
+  log(`${!prev ? '처음 만들었어요' : dataChanged ? '게임 데이터가 바뀌어서 저장했어요' : changed ? '설정이 바뀌어서 저장했어요' : '게임 데이터는 같고 확인 정보만 바꿨어요'}: site/data/game.json (${Math.round(size / 1024)}KB, API 호출 ${calls}번)`);
 }
 
 main().catch(e => fail(e.message));
