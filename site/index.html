@@ -135,7 +135,12 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .stepnav{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px;padding-top:12px;border-top:1px solid #f0f1f3}
 .stepnav button{min-width:88px}
 .stepnav button:disabled{opacity:.4;cursor:default}
-@media (min-width:1051px){#simSettings{position:sticky;top:12px}}
+@media (min-width:1051px){
+  /* the conditions panel follows the page; if it is taller than the screen it scrolls on its own */
+  #simSettings{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  /* prev / next / calculate stay at the bottom of the panel */
+  #simSettings .simfoot{position:sticky;bottom:0;z-index:2;background:var(--card);margin:0 -20px -18px;padding:0 20px 12px;box-shadow:0 -8px 10px -8px rgba(0,0,0,.12)}
+}
 .stephead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
 .stepno{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;flex:none}
 .stephead .opt{font-weight:400;font-size:12px;color:var(--muted)}
@@ -307,13 +312,15 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
           <label style="display:flex;gap:6px;align-items:flex-start"><input type="checkbox" id="simPrecise" style="margin-top:3px;flex:none"><span>정밀 탐색 (모든 조합을 다 계산해요. 끄면 부위별 유력 후보만 계산해서 더 빨라요)</span></label>
         </div>
       </div>
-      <div class="stepnav">
-        <button type="button" id="simPrev">‹ 이전</button>
-        <span class="muted" id="simStepPos" style="font-size:12.5px">1 / 5</span>
-        <button type="button" id="simNext">다음 ›</button>
+      <div class="simfoot">
+        <div class="stepnav">
+          <button type="button" id="simPrev">‹ 이전</button>
+          <span class="muted" id="simStepPos" style="font-size:12.5px">1 / 5</span>
+          <button type="button" id="simNext">다음 ›</button>
+        </div>
+        <button type="button" class="primary" id="simRun" style="width:100%;padding:11px">조합 계산하기</button>
+        <div id="simMsg" class="msg"></div>
       </div>
-      <button type="button" class="primary" id="simRun" style="width:100%;padding:11px">조합 계산하기</button>
-      <div id="simMsg" class="msg"></div>
     </section>
     <section class="card" id="simResults">
       <h2>추천 조합</h2>
