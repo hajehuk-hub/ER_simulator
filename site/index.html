@@ -101,6 +101,8 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .linkbtn:hover{background:none;text-decoration:underline}
 .optgrid{display:grid;gap:8px;margin-top:8px;font-size:13px}
 .optgrid input[type=number]{width:80px;margin-left:6px;padding:4px 6px}
+.supbox{margin-top:8px}.supbox summary{font-size:12.5px;color:#2848a8}
+.stag{display:inline-block;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:999px;background:#e7f5ff;color:#1864ab;margin-left:4px;vertical-align:1px}
 .mattbl{display:grid;grid-template-columns:auto 84px 70px;gap:4px 8px;align-items:center;margin-top:4px;font-size:12.5px}
 .mattbl .h{color:var(--muted);font-size:11.5px}
 .mattbl input[type=number]{width:100%;margin:0}
@@ -267,12 +269,15 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
       <div class="spage" data-step="3" hidden>
         <div class="stephead"><span class="stepno">3</span>원하는 스탯</div>
         <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:2px"><span class="muted" style="font-size:12px">빠르게 채우기</span><span class="row" id="simPresets" style="gap:4px;flex-wrap:wrap"></span></div>
-        <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요. <b style="color:var(--err)">✕</b>는 필요 없는 스탯이라, 그 스탯이 많이 붙은 아이템을 피해요.</p>
+        <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요. <b style="color:var(--err)">✕</b>는 필요 없는 스탯이라, 그 스탯이 많이 붙은 아이템을 피해요. <b>서포터 효과</b>는 기본이 ✕(서포터 아이템 피하기)이고, 서포터를 할 거면 '강'으로 바꾸거나 <b>서포터</b> 칩을 눌러요.</p>
         <div id="simStats"></div>
         <div class="row" style="justify-content:space-between">
           <button type="button" id="simMoreStats" class="linkbtn">스탯 더 보기</button>
           <button type="button" class="linkbtn" data-preset="">스탯 초기화</button>
         </div>
+        <details id="simSupportBox" class="supbox" hidden><summary>서포터로 분류된 아이템 보기</summary>
+          <p class="desc" style="margin:6px 0">효과 설명에 아군 보호막·회복처럼 <b>아군</b>을 돕는 내용이 있거나, '주는 회복 증가' 스탯이 있는 아이템이에요. 옆의 작은 글씨가 분류된 이유예요.</p>
+          <div id="simSupportList" class="row" style="gap:4px;flex-wrap:wrap"></div></details>
       </div>
       <div class="spage" data-step="4" hidden>
         <div class="stephead"><span class="stepno">4</span>원하는 능력 <span class="opt">선택</span></div>
@@ -443,6 +448,7 @@ const SDEF = [
   { k:'attackSpeedRatio', ko:'공격 속도', pct:1, main:1, lv:'attackSpeedRatioByLv' },
   { k:'criticalStrikeChance', ko:'치명타 확률', pct:1, main:1 },
   { k:'criticalStrikeDamage', ko:'치명타 피해량', pct:1, main:1 },
+  { k:'support', ko:'서포터 효과', main:1, virt:1 },   // 1 for a supporter item (see isSupportItem), not a game stat
   { k:'cooldownReduction', ko:'쿨다운 감소', pct:1, main:1 },
   { k:'penetrationDefenseRatio', ko:'방어 관통', pct:1, main:1 },
   { k:'defense', ko:'방어력', main:1, lv:'defenseByLv' },
@@ -484,11 +490,13 @@ const SDEF = [
 const isUnique = k => k.startsWith('unique');
 const LV = [0, 1, 2, 4, -1], LV_LABEL = ['–', '약', '중', '강', '✕'];   // ✕ (-1): avoid items that carry this stat
 const PRESETS = {
-  '평타 딜러': { attackPower:4, attackSpeedRatio:4, criticalStrikeChance:2, criticalStrikeDamage:2, penetrationDefenseRatio:2, lifeSteal:1 },
-  '스킬 딜러': { skillAmp:4, cooldownReduction:4, penetrationDefenseRatio:2, skillAmpRatio:2 },
-  '브루저': { attackPower:2, skillAmp:2, maxHp:2, defense:2, cooldownReduction:2, attackSpeedRatio:1 },
-  '탱커': { maxHp:4, defense:4, cooldownReduction:2, uniqueTenacity:1 },
+  '평타 딜러': { attackPower:4, attackSpeedRatio:4, criticalStrikeChance:2, criticalStrikeDamage:2, penetrationDefenseRatio:2, lifeSteal:1, support:-1 },
+  '스킬 딜러': { skillAmp:4, cooldownReduction:4, penetrationDefenseRatio:2, skillAmpRatio:2, support:-1 },
+  '브루저': { attackPower:2, skillAmp:2, maxHp:2, defense:2, cooldownReduction:2, attackSpeedRatio:1, support:-1 },
+  '탱커': { maxHp:4, defense:4, cooldownReduction:2, uniqueTenacity:1, support:-1 },
+  '서포터': { support:4, cooldownReduction:2, maxHp:2, defense:1, skillAmp:1, healerGiveHpHealRatio:2 },
 };
+const DEFAULT_W = { support:-1 };   // by default, avoid supporter items
 const ITEM_TABLES = ['ItemWeapon', 'ItemArmor', 'ItemMisc', 'ItemSpecial', 'ItemConsumable'];
 const CRIT_KEY = 'criticalStrikeChance';
 const SIM_KEY = 'er_sim_settings';
@@ -500,7 +508,7 @@ const STRICT = { off:0, low:0.25, mid:0.5, high:1 };
 const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'step', 'items', 'defs', 'ratio', 'stats'];
 
 const sim = {
-  wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{}, min:{}, req:[], pref:[],
+  wtype:'', fixed:[], grades:{ Legend:true, Mythic:false }, w:{ ...DEFAULT_W }, min:{}, req:[], pref:[],
   level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, strict:'mid', prices:null, matCaps:null,
   results:[], ctx:null, sel:0, running:false, items:null, defs:[], ratio:{},
 };
@@ -509,6 +517,7 @@ try{
   if(saved && typeof saved === 'object'){
     for(const k of SIM_VOLATILE) delete saved[k];
     if((saved.v || 0) < 2) saved.grades = { Legend:true, Mythic:false };   // v2: 초월 excluded by default
+    if((saved.v || 0) < 3 && saved.w && typeof saved.w === 'object' && !('support' in saved.w)) saved.w.support = -1;   // v3: supporter items avoided by default
     Object.assign(sim, saved);
   }
 }catch(e){}
@@ -520,7 +529,7 @@ if(!sim.matCaps || typeof sim.matCaps !== 'object') sim.matCaps = { ...DEFAULT_M
 if(!(sim.strict in STRICT)) sim.strict = 'mid';
 function simSave(){
   try{
-    const o = { v: 2 };
+    const o = { v: 3 };
     for(const [k, v] of Object.entries(sim)) if(!SIM_VOLATILE.includes(k)) o[k] = v;
     o.v = 2;
     localStorage.setItem(SIM_KEY, JSON.stringify(o));
@@ -551,6 +560,33 @@ function goStep(n){ sim.step = Math.min(5, Math.max(1, n)); renderStepper(); }
 const popcnt = x => { x = x - ((x >> 1) & 0x55555555); x = (x & 0x33333333) + ((x >> 2) & 0x33333333); return (((x + (x >> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; };
 const isModeSpecific = r => { const v = r.modeType; return !(v === undefined || v === null || v === 0 || v === '' || v === '0' || /^none$/i.test(String(v))); };
 
+// Supporter items: an ability whose official text targets allies (아군), or the 'healing given' stat.
+// The public page gets the ability list and the owner's exceptions from game.json.
+let SUPPORT_AB = null, SUPPORT_OVR = { include: [], exclude: [] };
+let supportCache = { src: null, set: new Set() };
+function supportAbilitySet(){
+  if(SUPPORT_AB) return SUPPORT_AB;
+  if(!state.l10n) return new Set();
+  if(supportCache.src === state.l10n) return supportCache.set;
+  const nameOf = new Map(), hit = new Set();
+  for(const e of state.l10n.entries){
+    const m = /^Item\/Skills\/(\d+)(?:\/(\w+))?$/.exec(e.k); if(!m) continue;
+    if(m[2] === 'Name' || (!m[2] && !nameOf.has(m[1]))) nameOf.set(m[1], stripTags(e.v).trim());
+    else if(m[2] && /아군/.test(e.v)) hit.add(m[1]);
+  }
+  const set = new Set([...hit].map(c => nameOf.get(c)).filter(Boolean));
+  supportCache = { src: state.l10n, set };
+  return set;
+}
+function supportInfo(name, abilities, row){
+  const n = normName(name);
+  if(SUPPORT_OVR.exclude.some(x => normName(x) === n)) return null;
+  if(SUPPORT_OVR.include.some(x => normName(x) === n)) return '직접 지정';
+  const sup = supportAbilitySet(), a = abilities.find(x => sup.has(x));
+  if(a) return a;
+  if(Number(row.healerGiveHpHealRatio) > 0) return '주는 회복 증가';
+  return null;
+}
 function simItems(){
   const W = state.tables.get('ItemWeapon'), A = state.tables.get('ItemArmor');
   if(!W || !A) return null;
@@ -558,7 +594,10 @@ function simItems(){
   const push = (r, tn) => {
     if(!r || r.code == null) return;
     const code = String(r.code), m = mapState.items.get(code);
+    const name = nameFor(r.code, tn) || `#${code}`, abs = m ? m.abilities : [];
+    const why = supportInfo(name, abs, r);
     out.push({
+      support: !!why, supportWhy: why || '',
       code, row:r, tn,
       slot: tn === 'ItemWeapon' ? 'Weapon' : (r.armorType || ''),
       wtype: r.weaponType || '', grade: r.itemGrade || '', completed: !!r.isCompletedItem,
@@ -638,7 +677,7 @@ function matVec(code, byCode, mi, memo, depth = 0){
 }
 function computeDefs(items){
   const rel = items.filter(i => i.completed && /^(Legend|Mythic|Epic)$/.test(i.grade));
-  sim.defs = SDEF.filter(d => rel.some(i => Number(i.row[d.k]) || (d.lv && Number(i.row[d.lv]))));
+  sim.defs = SDEF.filter(d => rel.some(i => d.virt ? i.support : (Number(i.row[d.k]) || (d.lv && Number(i.row[d.lv])))));
   sim.ratio = {};
   for(const d of sim.defs){
     if(!d.pct) continue;
@@ -652,6 +691,7 @@ const CDR_KEY = 'cooldownReduction';
 const cdrPoints = raw => sim.ratio[CDR_KEY] ? raw * 100 : raw;          // API may store 15 as 0.15
 const cdrReal = raw => { const X = cdrPoints(raw); return X > 0 ? Math.floor(X / (100 + X) * 100 + 1e-9) : 0; };
 function fmtStat(d, x, short){
+  if(d.virt) return `${Math.round(x)}개`;
   if(d.k === CDR_KEY){
     const X = Math.round(cdrPoints(x) * 10) / 10;
     return short ? String(X) : `${X} (실제 ${cdrReal(x)}%)`;
@@ -659,7 +699,7 @@ function fmtStat(d, x, short){
   if(d.pct){ const v = sim.ratio[d.k] ? x * 100 : x; return (Math.round(v * 10) / 10) + '%'; }
   return String(Math.round(x * 10) / 10);
 }
-const itemVal = (it, d, level) => (Number(it.row[d.k]) || 0) + (d.lv ? (Number(it.row[d.lv]) || 0) * level : 0);
+const itemVal = (it, d, level) => d.virt ? (it.support ? 1 : 0) : (Number(it.row[d.k]) || 0) + (d.lv ? (Number(it.row[d.lv]) || 0) * level : 0);
 
 // ---- generic Korean-aware autocomplete (same matching as the ability editor) ----
 const mkOpt = (label, extra) => Object.assign({ label, l: label.toLowerCase().replace(/\s+/g, ''), j: jamo(label), c: chosung(label) }, extra);
@@ -792,8 +832,14 @@ function renderSimStats(){
     const note = d.k === CDR_KEY ? '<span class="muted" style="font-size:11.5px"> 실제 감소율로 계산</span>' : (isUnique(d.k) ? '<span class="muted"> (고유)</span>' : '');
     return `<div class="statrow" data-k="${esc(d.k)}"><span>${esc(d.ko)}${note}</span>
       <span class="weight">${LV_LABEL.map((l, i) => `<button type="button" data-w="${i}" class="${i === wi ? 'on' : ''}">${l}</button>`).join('')}</span>
-      <input class="minIn" type="number" step="any" min="0" placeholder="${ph}" value="${sim.min[d.k] != null ? esc(sim.min[d.k]) : ''}"></div>`;
+      ${d.virt ? '<span></span>' : `<input class="minIn" type="number" step="any" min="0" placeholder="${ph}" value="${sim.min[d.k] != null ? esc(sim.min[d.k]) : ''}">`}</div>`;
   }).join('') : '<p class="muted">아이템 데이터가 준비되면 스탯 목록이 나와요.</p>';
+  const sup = (sim.items || []).filter(i => i.support && i.completed && i.grade in sim.grades && sim.grades[i.grade] && !(sim.exclMode && i.mode));
+  $('simSupportBox').hidden = !defs.some(d => d.virt);
+  $('simSupportBox').querySelector('summary').textContent = `서포터로 분류된 아이템 보기 (${sup.length}개)`;
+  $('simSupportList').innerHTML = sup.length
+    ? sup.sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(i => `<span class="chip" style="cursor:default" title="${esc(i.supportWhy)}"><span class="g-${esc(i.grade)}">${esc(i.name)}</span> <span class="muted">${esc(i.supportWhy)}</span></span>`).join(' ')
+    : '<span class="muted">분류된 아이템이 없어요.</span>';
   const extra = defs.filter(d => !d.main && !d.info).length;
   $('simMoreStats').textContent = sim.showMore ? '주요 스탯만 보기' : `스탯 더 보기 (${extra}개)`;
   $('simMoreStats').hidden = !extra;
@@ -921,7 +967,7 @@ $('simSettings').addEventListener('click', e => {
   const pb = e.target.closest('button[data-preset]');
   if(pb){
     const p = PRESETS[pb.dataset.preset];
-    sim.w = p ? Object.fromEntries(Object.entries(p).filter(([k]) => sim.defs.some(d => d.k === k))) : {};
+    sim.w = Object.fromEntries(Object.entries(p || DEFAULT_W).filter(([k]) => sim.defs.some(d => d.k === k)));
     if(!p) sim.min = {};
     renderSimStats(); simSave(); return;
   }
@@ -1007,14 +1053,14 @@ async function simRun(){
   const wSlot = w.reduce((a, x) => a + x, 0) / 5;               // one slot's share of a full score
   const slotMax = pools.map(list => defs.map(d => { let m = 0; for(const it of list){ const v = itemVal(it, d, level); if(v > m) m = v; } return m; }));
   const roleOf = (k, v) => {
-    let U = 0, O = 0, X = 0;
+    let U = 0, O = 0, X = 0, flat = 0;
     for(let i = 0; i < S; i++){
       if(defs[i].info || !(v[i] > 0) || !(slotMax[k][i] > 0)) continue;
       const n = Math.min(1, v[i] / slotMax[k][i]);
-      if(w[i] > 0) U += n; else if(xs[i]) X += n; else O += n;
+      if(w[i] > 0) U += n; else if(xs[i]){ X += n; if(defs[i].virt) flat += 1.5 * n; } else O += n;
     }
     const B = U + O + X;
-    return { fit: B > 0 ? U / B : 1, pen: B > 0 ? wSlot * (strict * O + 3 * X) / B : 0 };
+    return { fit: B > 0 ? U / B : 1, pen: B > 0 ? wSlot * ((strict * O + 3 * X) / B + flat) : 0 };
   };
   const roles = cands.map((list, k) => list.map((_, j) => roleOf(k, vec[k][j])));
   const rpen = roles.map(list => list.map(x => x.pen));
@@ -1155,7 +1201,7 @@ function keyTotals(r){
 }
 function slotHtml(it, k){
   return `<div class="slot gr-${esc(it.grade)}"><div class="sl">${SLOTS[k].ko}${sim.fixed.includes(it.code) ? ' · 필수' : ''}</div>
-    <div class="g-${esc(it.grade)} nm" style="font-weight:600">${esc(it.name)}</div>
+    <div class="g-${esc(it.grade)} nm" style="font-weight:600">${esc(it.name)}${it.support ? '<span class="stag">서포터</span>' : ''}</div>
     <div class="muted" style="font-size:11.5px">${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</div></div>`;
 }
 // what the user asked for, met or not
@@ -1211,7 +1257,7 @@ function renderSimResults(){
     </div>`;
     const cells = r.items.map((it, k) => {
       const chg = it.code !== base.items[k].code;
-      return `<div class="mslot gr-${esc(it.grade)}${chg ? ' chg' : ''}" title="${esc(SLOTS[k].ko + (chg ? ' · 1위와 다른 부위' : '') + (it.abilities.length ? ' · ' + it.abilities.join(', ') : ''))}"><span class="sl">${SLOTS[k].ko}</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b></div>`;
+      return `<div class="mslot gr-${esc(it.grade)}${chg ? ' chg' : ''}" title="${esc(SLOTS[k].ko + (chg ? ' · 1위와 다른 부위' : '') + (it.abilities.length ? ' · ' + it.abilities.join(', ') : ''))}"><span class="sl">${SLOTS[k].ko}${it.support ? ' · 서포터' : ''}</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b></div>`;
     }).join('');
     return `
     <div class="combo mini ${cls}" data-n="${n}" data-names="${names}">
@@ -1383,6 +1429,11 @@ async function loadPublicData(){
       for(const [k, v] of Object.entries(g.prices)) if(Number(v) > 0) p[k] = Number(v);
       if(Object.keys(p).length){ DEFAULT_PRICES = p; applyDefaultPrices(); }
     }
+    SUPPORT_AB = new Set(Array.isArray(g.supportAbilities) ? g.supportAbilities.map(String) : []);
+    if(g.supportOverrides && typeof g.supportOverrides === 'object') SUPPORT_OVR = {
+      include: Array.isArray(g.supportOverrides.include) ? g.supportOverrides.include.map(String) : [],
+      exclude: Array.isArray(g.supportOverrides.exclude) ? g.supportOverrides.exclude.map(String) : [],
+    };
     PUBLIC_INFO = { updatedAt: g.updatedAt || null, checkedAt: g.checkedAt || null, dataChangedAt: g.dataChangedAt || null };
   }catch(e){
     PUBLIC_INFO = { error: true };
