@@ -101,6 +101,12 @@ input.abInput{width:160px;padding:5px 8px;font-size:12.5px}
 .linkbtn:hover{background:none;text-decoration:underline}
 .optgrid{display:grid;gap:8px;margin-top:8px;font-size:13px}
 .optgrid input[type=number]{width:80px;margin-left:6px;padding:4px 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-right:1px solid var(--line);border-radius:0;background:#fff;padding:5px 14px;font-size:12.5px;color:#495057}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+.watchhint{margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff9db;color:#5c3c00;font-size:12.5px;line-height:1.55}
+.watchnote{margin-top:6px;font-size:12px;color:#8a5a00}
 .supbox{margin-top:8px}.supbox summary{font-size:12.5px;color:#2848a8}
 .stag{display:inline-block;font-size:10.5px;font-weight:600;padding:0 6px;border-radius:999px;background:#e7f5ff;color:#1864ab;margin-left:4px;vertical-align:1px}
 .mattbl{display:grid;grid-template-columns:auto 84px 70px;gap:4px 8px;align-items:center;margin-top:4px;font-size:12.5px}
@@ -279,6 +285,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
         <div class="stephead" style="margin-top:18px"><span class="stepno" style="background:var(--err)">⊘</span>제외할 아이템 <span class="opt">선택 · 무기·방어구 모두</span></div>
         <div id="simBanChips"></div>
         <input id="simBanInput" type="text" autocomplete="off" placeholder="뺄 아이템 이름 (예: 성기사의 투구, ㅅㄱㅅ)">
+        <div class="watchhint" id="simWatchHint" hidden></div>
         <div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;margin-top:8px">
           <p class="desc" style="margin:0">추천 결과나 1단계 무기 목록의 <b>⊘</b> 버튼으로도 바로 뺄 수 있어요. 제외한 아이템은 추천과 영웅 아이템 추천에서 아예 빠져요.</p>
           <button type="button" class="linkbtn" id="simBanClear" style="white-space:nowrap" hidden>전부 풀기</button>
@@ -286,6 +293,8 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
       </div>
       <div class="spage" data-step="3" hidden>
         <div class="stephead"><span class="stepno">3</span>원하는 스탯</div>
+        <div class="row" style="gap:8px;align-items:center;margin-bottom:2px"><span class="muted" style="font-size:12px">기준 시점</span><span class="seg" id="simPhase"></span></div>
+        <p class="desc" id="simPhaseNote" style="margin:4px 0 8px"></p>
         <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:2px"><span class="muted" style="font-size:12px">빠르게 채우기</span><span class="row" id="simPresets" style="gap:4px;flex-wrap:wrap"></span></div>
         <p class="desc" style="margin:6px 0">중요도(–/약/중/강)를 고르고, 꼭 넘겨야 하는 값이 있으면 최소값을 적어요. % 스탯은 %로 적으면 돼요. <b style="color:var(--err)">✕</b>는 필요 없는 스탯이라, 그 스탯이 많이 붙은 아이템을 피해요. <b>서포터 효과</b>는 기본이 ✕(서포터 아이템 피하기)이고, 서포터를 할 거면 '강'으로 바꾸거나 <b>서포터</b> 칩을 눌러요.</p>
         <div id="simStats"></div>
@@ -312,7 +321,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
           <div><span class="lbl">등급</span>
             <label class="row" style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" id="simGLegend"> 전설</label>
             <label class="row" style="display:inline-flex;gap:4px"><input type="checkbox" id="simGMythic"> 초월 <span class="muted">(인게임에서 얻기 힘들어 기본으로 빼요)</span></label></div>
-          <label>캐릭터 레벨 (레벨당 오르는 스탯 계산용)<input id="simLevel" type="number" min="1" max="20"></label>
+          <label>캐릭터 레벨 직접 정하기 <span class="muted">(3단계의 초반 11~12 · 중반 15~17 · 후반 18~20 대신 다른 레벨로 계산할 때)</span><input id="simLevel" type="number" min="1" max="20" step="any"></label>
           <label>총 크레딧 상한 (비우면 제한 없음)<input id="simCostCap" type="number" min="0" step="10" placeholder="없음"></label>
           <label>치명타 확률 상한 % <span class="muted">(넘는 만큼은 점수에 안 넣어요. 특성 등으로 치명타가 따로 붙으면 그만큼 낮춰요)</span><input id="simCritCap" type="number" min="1" max="100" step="5"></label>
           <label>역할 엄격도 <span class="muted">(고른 스탯과 상관없는 스탯에 성능을 많이 쓴 아이템을 얼마나 깎을지)</span>
@@ -349,7 +358,7 @@ textarea{width:100%;min-height:220px;margin-top:10px;font-family:var(--mono);fon
 <footer class="foot" id="terms">
   <p>이터널 리턴 팬이 만든 비공식 도구예요. 게임 데이터는 이터널 리턴 Open API에서 가져와요. 계산 결과는 참고용이에요. · <a href="https://docs.google.com/forms/d/1at9mmXHqFekDnDBos9ZKhntG4DIPqd8hUphV7SGZZDs/viewform" target="_blank" rel="noopener noreferrer">오류 제보하기</a></p>
   <details class="terms" id="termsBox"><summary>이용 안내 및 면책 사항</summary>
-    <ol><li><b>계산 결과는 참고용이에요.</b> 공개된 게임 데이터로 단순하게 계산한 값이라 게임 안의 실제 수치나 효과와 다를 수 있어요. 반올림 방식, 공개되지 않은 게임 규칙, 버그 때문에 차이가 날 수 있고, 쿨다운 감소의 실제 감소율 같은 일부 공식은 알려진 공식을 따른 거예요.</li><li><b>추천 조합이 정답은 아니에요.</b> 점수는 고른 스탯 중요도를 더한 간단한 지표예요. 실험체, 스킬 구성, 팀 조합, 상대, 게임 흐름에 따라 더 좋은 선택이 얼마든지 있을 수 있어요.</li><li><b>아이템 능력 정보는 직접 정리한 자료예요.</b> 공식 데이터에는 아이템 능력 정보가 없어서 커뮤니티 위키 등을 참고해 손으로 정리했어요. 빠졌거나 틀린 내용이 있을 수 있어요.</li><li><b>재료 가격은 직접 입력한 값이에요.</b> 크레딧 가격은 공식 데이터가 아니라 직접 넣은 값이라 패치나 게임 모드에 따라 다를 수 있어요. 세부 옵션에서 바꿔서 계산할 수 있어요.</li><li><b>패치 반영이 늦을 수 있어요.</b> 게임 데이터는 몇 시간마다 자동으로 확인해서 업데이트해요. 패치나 긴급 수정 직후에는 잠시 이전 데이터가 보일 수 있으니 맨 위의 "게임 데이터 기준" 시각을 확인해 주세요.</li><li><b>일부 아이템은 자동으로 걸러져요.</b> 다른 모드 전용으로 보이는 아이템과 실험체 전용 방어구는 데이터 값을 보고 자동으로 빼는데, 이 판단이 틀릴 수 있어요. 초월 아이템은 기본으로 빠져 있어요. 세부 옵션에서 바꿀 수 있어요.</li><li><b>비공식 팬 사이트예요.</b> 이 사이트는 Nimble Neuron과 관련이 없고 공식 승인이나 지원을 받지 않았어요. 이터널 리턴과 게임 안의 이름·데이터에 대한 권리는 Nimble Neuron에 있어요.</li><li><b>결과에 대한 책임은 지지 않아요.</b> 이 사이트의 정보를 이용해서 생긴 게임 안의 결과(랭크 점수 등)나 그 밖의 손해에 대해 만든 사람은 책임지지 않아요. 중요한 판단은 게임 안에서 직접 확인해 주세요.</li><li><b>개인정보는 따로 모으지 않아요.</b> 이 페이지는 로그인이나 개인정보 입력을 받지 않아요. 고른 조건은 이 브라우저에만 저장되고 다른 곳으로 보내지 않아요. 사이트를 호스팅하는 GitHub Pages의 접속 기록은 GitHub의 정책을 따라요.</li><li><b>예고 없이 바뀔 수 있어요.</b> 기능과 내용, 사이트 운영은 예고 없이 바뀌거나 중단될 수 있어요.</li></ol>
+    <ol><li><b>계산 결과는 참고용이에요.</b> 공개된 게임 데이터로 단순하게 계산한 값이라 게임 안의 실제 수치나 효과와 다를 수 있어요. 반올림 방식, 공개되지 않은 게임 규칙, 버그 때문에 차이가 날 수 있고, 쿨다운 감소의 실제 감소율 같은 일부 공식은 알려진 공식을 따른 거예요.</li><li><b>추천 조합이 정답은 아니에요.</b> 점수는 고른 스탯 중요도를 더한 간단한 지표예요. 실험체, 스킬 구성, 팀 조합, 상대, 게임 흐름에 따라 더 좋은 선택이 얼마든지 있을 수 있어요.</li><li><b>아이템 효과는 점수에 들어가지 않아요.</b> 추천 조합과 영웅(보라) 아이템 추천은 순수하게 스탯 수치로만 비교해요. 아이템 고유 효과(능력)가 실제로 얼마나 강한지는 계산하지 않고, 4단계에서 고른 능력이 있는지만 따져요. 그래서 효과가 강한 아이템이 낮게, 스탯만 좋은 아이템이 높게 나올 수 있어요.</li><li><b>아이템 능력 정보는 직접 정리한 자료예요.</b> 공식 데이터에는 아이템 능력 정보가 없어서 커뮤니티 위키 등을 참고해 손으로 정리했어요. 빠졌거나 틀린 내용이 있을 수 있어요.</li><li><b>재료 가격은 직접 입력한 값이에요.</b> 크레딧 가격은 공식 데이터가 아니라 직접 넣은 값이라 패치나 게임 모드에 따라 다를 수 있어요. 세부 옵션에서 바꿔서 계산할 수 있어요.</li><li><b>패치 반영이 늦을 수 있어요.</b> 게임 데이터는 몇 시간마다 자동으로 확인해서 업데이트해요. 패치나 긴급 수정 직후에는 잠시 이전 데이터가 보일 수 있으니 맨 위의 "게임 데이터 기준" 시각을 확인해 주세요.</li><li><b>일부 아이템은 자동으로 걸러져요.</b> 다른 모드 전용으로 보이는 아이템과 실험체 전용 방어구는 데이터 값을 보고 자동으로 빼는데, 이 판단이 틀릴 수 있어요. 초월 아이템은 기본으로 빠져 있어요. 세부 옵션에서 바꿀 수 있어요.</li><li><b>비공식 팬 사이트예요.</b> 이 사이트는 Nimble Neuron과 관련이 없고 공식 승인이나 지원을 받지 않았어요. 이터널 리턴과 게임 안의 이름·데이터에 대한 권리는 Nimble Neuron에 있어요.</li><li><b>결과에 대한 책임은 지지 않아요.</b> 이 사이트의 정보를 이용해서 생긴 게임 안의 결과(랭크 점수 등)나 그 밖의 손해에 대해 만든 사람은 책임지지 않아요. 중요한 판단은 게임 안에서 직접 확인해 주세요.</li><li><b>개인정보는 따로 모으지 않아요.</b> 이 페이지는 로그인이나 개인정보 입력을 받지 않아요. 고른 조건은 이 브라우저에만 저장되고 다른 곳으로 보내지 않아요. 사이트를 호스팅하는 GitHub Pages의 접속 기록은 GitHub의 정책을 따라요.</li><li><b>예고 없이 바뀔 수 있어요.</b> 기능과 내용, 사이트 운영은 예고 없이 바뀌거나 중단될 수 있어요.</li></ol>
     <p id="reportLine">틀린 정보를 발견하면 <a id="reportLink" href="https://docs.google.com/forms/d/1at9mmXHqFekDnDBos9ZKhntG4DIPqd8hUphV7SGZZDs/viewform" target="_blank" rel="noopener noreferrer">여기</a>로 알려주세요.</p>
   </details>
 </footer>
@@ -516,7 +525,14 @@ const PRESETS = {
   '탱커': { maxHp:4, defense:4, cooldownReduction:2, uniqueTenacity:1, support:-1 },
   '서포터': { support:4, cooldownReduction:2, maxHp:2, defense:1, skillAmp:1, healerGiveHpHealRatio:2 },
 };
-const DEFAULT_W = { support:-1 };   // by default, avoid supporter items
+const DEFAULT_W = { support:-1 };
+// when to judge 'per level' stats. First item orders are usually at level 11~12 (early), 15~17 is mid, the rest late.
+// 'Per level' stats grow evenly, so each range is judged at its middle level.
+const PHASES = [['early', '초반', 11.5, '11~12'], ['mid', '중반', 16, '15~17'], ['late', '후반', 19, '18~20']];
+const phaseOf = lv => (PHASES.find(p => p[2] === lv) || [null, `레벨 ${lv}`, lv, String(lv)]);
+const phaseLabel = lv => { const p = PHASES.find(x => x[2] === lv); return p ? `${p[1]}(레벨 ${p[3]})` : `레벨 ${lv}`; };
+// items that score high mostly from per-level or stacked stats
+const WATCH_ITEMS = ['아오자이', '성기사의 투구', '요술램프'];
 const ITEM_TABLES = ['ItemWeapon', 'ItemArmor', 'ItemMisc', 'ItemSpecial', 'ItemConsumable'];
 const CRIT_KEY = 'criticalStrikeChance';
 const SIM_KEY = 'er_sim_settings';
@@ -529,7 +545,7 @@ const SIM_VOLATILE = ['results', 'ctx', 'running', 'sel', 'open', 'step', 'items
 
 const sim = {
   wtype:'', fixed:[], ban:[], grades:{ Legend:true, Mythic:false }, w:{ ...DEFAULT_W }, min:{}, req:[], pref:[],
-  level:20, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, strict:'mid', prices:null, matCaps:null,
+  level:16, cdrCap:30, exclMode:true, exclOnly:true, precise:true, showMore:false, costCap:0, critCap:100, strict:'mid', prices:null, matCaps:null,
   results:[], ctx:null, sel:0, running:false, items:null, defs:[], ratio:{},
 };
 try{
@@ -538,6 +554,8 @@ try{
     for(const k of SIM_VOLATILE) delete saved[k];
     if((saved.v || 0) < 2) saved.grades = { Legend:true, Mythic:false };   // v2: 초월 excluded by default
     if((saved.v || 0) < 3 && saved.w && typeof saved.w === 'object' && !('support' in saved.w)) saved.w.support = -1;   // v3: supporter items avoided by default
+    if((saved.v || 0) < 4 && (saved.level === 20 || saved.level === undefined)) saved.level = 12;   // v4: default is mid game, not level 20
+    if((saved.v || 0) < 5){ const m = { 8: 11.5, 12: 16, 20: 19 }; saved.level = saved.level === undefined ? 16 : (m[saved.level] ?? saved.level); }   // v5: phases are level ranges 11~12 / 15~17 / 18~20
     Object.assign(sim, saved);
   }
 }catch(e){}
@@ -550,7 +568,7 @@ if(!(sim.strict in STRICT)) sim.strict = 'mid';
 sim.ban = Array.isArray(sim.ban) ? sim.ban.map(String) : [];
 function simSave(){
   try{
-    const o = { v: 3 };
+    const o = { v: 5 };
     for(const [k, v] of Object.entries(sim)) if(!SIM_VOLATILE.includes(k)) o[k] = v;
     o.v = 2;
     localStorage.setItem(SIM_KEY, JSON.stringify(o));
@@ -566,7 +584,7 @@ function renderStepper(){
   const steps = [
     ['무기', (fixedWeapon() || {}).name || (WTYPE_KO[sim.wtype] || sim.wtype || '–') + ' · 자동'],
     ['필수·제외', `${nArmor ? nArmor + '개' : '없음'}${sim.ban.length ? ' · 제외 ' + sim.ban.length : ''}`],
-    ['스탯', nW ? nW + '개' : '미선택'],
+    ['스탯', `${nW ? nW + '개' : '미선택'} · ${phaseOf(sim.level)[1]}`],
     ['능력', nAb ? nAb + '개' : '없음'],
     ['세부 옵션', sim.grades.Mythic ? '초월 포함' : '기본'],
   ];
@@ -579,7 +597,15 @@ function renderStepper(){
 function goStep(n){ sim.step = Math.min(5, Math.max(1, n)); renderStepper(); }
 
 const popcnt = x => { x = x - ((x >> 1) & 0x55555555); x = (x & 0x33333333) + ((x >> 2) & 0x33333333); return (((x + (x >> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24; };
-const isModeSpecific = r => { const v = r.modeType; return !(v === undefined || v === null || v === 0 || v === '' || v === '0' || /^none$/i.test(String(v))); };
+// modeType lists the team modes an item appears in (MatchingTeamMode: 1 Solo, 2 Duo, 3 Squad, 4 Cobalt), e.g. "1,2,3,5,6".
+// Empty means every mode. An item counts as another mode's item only if its list leaves out Squad (3), the regular/ranked mode.
+const MAIN_TEAM_MODE = 3;
+const isModeSpecific = r => {
+  const v = r.modeType;
+  if(v === undefined || v === null || v === 0 || v === '' || v === '0' || /^none$/i.test(String(v))) return false;
+  const nums = String(v).split(/[^0-9]+/).filter(Boolean).map(Number);
+  return nums.length ? !nums.includes(MAIN_TEAM_MODE) : true;
+};
 
 // Supporter items: an ability whose official text targets allies (아군), or the 'healing given' stat.
 // The public page gets the ability list and the owner's exceptions from game.json.
@@ -884,6 +910,7 @@ function renderWeaponList(){
     + list.map(it => `<button type="button" class="wbtn ${cur && cur.code === it.code ? 'on' : ''}" data-wcode="${esc(it.code)}"><span class="banbtn" role="button" data-ban="${esc(it.code)}" title="이 무기 제외하기">⊘</span><b class="g-${esc(it.grade)}">${esc(it.name)}</b><small>${esc(it.abilities.join(', ') || (it.known ? '능력 없음' : UNKNOWN_AB))}</small></button>`).join('')
     + (list.length ? '' : '<p class="muted" style="grid-column:1/-1;margin:4px 0">고를 수 있는 무기가 아직 없어요.</p>');
 }
+const watchItems = () => (sim.items || []).filter(it => it.completed && (it.grade === 'Legend' || it.grade === 'Mythic') && WATCH_ITEMS.some(n => normName(n) === normName(it.name)));
 function banItem(code, rerun){
   const c = String(code), it = itemByCode(c);
   if(!sim.ban.includes(c)) sim.ban.push(c);
@@ -912,6 +939,10 @@ function renderSimChips(){
     ? chipList(sim.ban, 'ban', c => { const it = byCode.get(c); return it ? `${slotKo(it.slot)} · ${it.name}` : `#${c}`; })
     : '<span class="muted" style="font-size:12.5px">제외한 아이템이 없어요.</span>';
   $('simBanClear').hidden = !sim.ban.length;
+  const watch = watchItems(), left = watch.filter(it => !isBanned(it));
+  $('simWatchHint').hidden = !watch.length;
+  $('simWatchHint').innerHTML = `<b>참고:</b> ${WATCH_ITEMS.join(', ')}은(는) 레벨당 스탯이나 여러 스탯이 함께 붙어 있어서 점수가 높게 나오는 편이에요. 이 아이템을 집중적으로 쓰는 캐릭터가 아니면 빼는 게 좋을 수 있어요. `
+    + (left.length ? `<button type="button" class="linkbtn" id="simWatchBan">${left.length === watch.length ? '세 개 한 번에 빼기' : `남은 ${left.length}개 빼기`}</button>` : '<span class="muted">(모두 빼둔 상태예요)</span>');
   renderWeaponList();
   $('simReqChips').innerHTML = chipList(sim.req, 'req', v => v);
   $('simPrefChips').innerHTML = chipList(sim.pref, 'pref', v => v);
@@ -920,6 +951,7 @@ function renderSimInputs(){
   $('simGLegend').checked = !!sim.grades.Legend;
   $('simGMythic').checked = !!sim.grades.Mythic;
   $('simLevel').value = sim.level;
+  renderPhase();
   $('simCostCap').value = sim.costCap > 0 ? sim.costCap : '';
   $('simCritCap').value = sim.critCap > 0 ? sim.critCap : 100;
   $('simStrict').value = sim.strict;
@@ -983,6 +1015,11 @@ function banOptions(){
 }
 attachAC($('simBanInput'), banOptions, o => banItem(o.value, false));
 $('simBanClear').addEventListener('click', () => { sim.ban = []; renderSimChips(); simSave(); });
+$('simWatchHint').addEventListener('click', e => {
+  if(!e.target.closest('#simWatchBan')) return;
+  for(const it of watchItems()) if(!isBanned(it)){ sim.ban.push(it.code); sim.fixed = sim.fixed.filter(c => c !== it.code); }
+  renderSimChips(); simSave();
+});
 attachAC($('simFixedInput'), fixedOptions, o => {
   const it = (sim.items || []).find(i => i.code === o.value); if(!it) return;
   if(sim.fixed.includes(it.code)) return;
@@ -1035,10 +1072,23 @@ $('simWtype').addEventListener('change', e => {
 });
 $('simGLegend').addEventListener('change', e => { sim.grades.Legend = e.target.checked; renderWeaponList(); simSave(); });
 $('simGMythic').addEventListener('change', e => { sim.grades.Mythic = e.target.checked; renderWeaponList(); simSave(); });
-$('simLevel').addEventListener('change', e => { sim.level = Math.min(20, Math.max(1, Number(e.target.value) || 20)); e.target.value = sim.level; simSave(); });
+$('simLevel').addEventListener('change', e => { sim.level = Math.min(20, Math.max(1, Math.round(Number(e.target.value)) || 16)); e.target.value = sim.level; renderPhase(); simSave(); });
 $('simCostCap').addEventListener('change', e => { const v = Number(e.target.value); sim.costCap = v > 0 ? v : 0; simSave(); });
 $('simStrict').addEventListener('change', e => { sim.strict = e.target.value in STRICT ? e.target.value : 'mid'; simSave(); });
 $('simCritCap').addEventListener('change', e => { const v = Math.round(Number(e.target.value)); sim.critCap = v >= 1 && v <= 100 ? v : 100; e.target.value = sim.critCap; simSave(); });
+function renderPhase(){
+  const lv = sim.level;
+  $('simPhase').innerHTML = PHASES.map(([k, l, v, r]) => `<button type="button" data-phase="${k}" class="${v === lv ? 'on' : ''}" title="레벨 ${r} 기준">${l} <span style="font-weight:400;opacity:.75">${r}</span></button>`).join('');
+  const p = PHASES.find(x => x[2] === lv);
+  $('simPhaseNote').innerHTML = p
+    ? `'레벨당' 스탯을 <b>레벨 ${p[3]}</b> 구간 기준(가운데 레벨 ${lv})으로 계산해요. ${p[0] === 'early' ? '보통 첫 아이템 주문을 하는 때예요.' : p[0] === 'mid' ? '아이템을 한창 맞춰가는 때예요.' : '레벨당 스탯이 붙은 아이템이 가장 강하게 나와요.'}`
+    : `5단계에서 직접 정한 <b>레벨 ${lv}</b> 기준으로 계산해요.`;
+}
+$('simPhase').addEventListener('click', e => {
+  const b = e.target.closest('button[data-phase]'); if(!b) return;
+  const p = PHASES.find(x => x[0] === b.dataset.phase); if(!p) return;
+  sim.level = p[2]; $('simLevel').value = sim.level; renderPhase(); simSave();
+});
 function renderSimPrices(){
   const names = [...new Set([...Object.keys(DEFAULT_PRICES), ...Object.keys(sim.prices || {}), ...Object.keys(DEFAULT_MATCAPS), ...Object.keys(sim.matCaps || {})])];
   const num = v => Number(v) > 0 ? Number(v) : '';
@@ -1285,7 +1335,7 @@ function renderSimResults(){
   $('simResults').appendChild(det);            // keep the detail box in the page while the list is rebuilt
   det.hidden = true;
   if(!sim.results.length){ list.innerHTML = '<p class="muted">결과가 없어요.</p>'; det.innerHTML = ''; return; }
-  $('simResultsDesc').innerHTML = '점수가 높은 순서예요. 노란 칸은 1위와 다른 부위예요. 조합을 누르면 바로 아래에 자세한 내용이 열려요.';
+  $('simResultsDesc').innerHTML = `<b>${esc(phaseLabel(sim.ctx.level))} 기준</b>이에요. 점수가 높은 순서이고, 노란 칸은 1위와 다른 부위예요. 조합을 누르면 바로 아래에 자세한 내용이 열려요.`;
   const base = sim.results[0], priced = sim.ctx.prices.size > 0;
   const costTxt = r => priced ? `${Math.round(r.cost).toLocaleString()} 크레딧` : '';
   list.innerHTML = sim.results.map((r, n) => {
@@ -1302,6 +1352,7 @@ function renderSimResults(){
       <div class="slots">${r.items.map(slotHtml).join('')}</div>
       <div style="margin-top:8px;font-size:12.5px">${keyTotals(r)}</div>
       <div style="margin-top:4px;font-size:12.5px">${abilitySummary(r)}</div>
+      ${(() => { const w = r.items.filter(it => WATCH_ITEMS.some(n => normName(n) === normName(it.name))); return w.length ? `<div class="watchnote">${w.map(it => esc(it.name)).join(', ')}: 레벨당 스탯이나 여러 스탯 덕분에 점수가 높게 나오는 아이템이에요. 집중적으로 쓰는 캐릭터가 아니면 ⊘로 빼보세요.</div>` : ''; })()}
       <div class="more">${isOpen ? '자세한 내용 접기 ▴' : '스탯 · 조합 순서 · 재료 자세히 보기 ▾'}</div>
     </div>`;
     const cells = r.items.map((it, k) => {
